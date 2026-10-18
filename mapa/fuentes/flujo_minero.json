@@ -1,0 +1,3468 @@
+{
+  "nota": "Flujo minero de Datamine Studio RM, de la exploración al cierre, con las etapas de MinePlan como guía (P00-P16) más dos de diseño subterráneo (U01 y U02). Cada subtarea dice qué hace, con qué entra y qué sale, el proceso o comando de Studio RM que la resuelve (clave mineplan del esquema; aquí es Studio RM), las filas del mapa que la cubren (funciones, por nombre exacto) y las tareas de FLUJO.md que la miden (flujo). Estado: planeado = la función existe en Studio RM pero falta la vía; definido = vía y firma conocidas; falta = ninguna fila del mapa la cubre pero puede existir en Studio RM; fuera = Datamine no lo hace o es un supuesto del estudio, con la razón en origen_estado. Los estados con funciones salen de las filas del mapa (la menos avanzada manda). Fuentes: datamine-mcp/server/recetas/funciones.json y la ayuda decompilada en C:\\Datos\\datamine-mcp\\ayuda\\StudioRM (Command_Help, Decline_Optimizer, Process_Help_XML). Etapas de referencia: Mapa Mineplan MCP/fuentes/flujo_minero.json.",
+  "carriles": [
+    {
+      "id": "datos",
+      "titulo": "Datos y modelo"
+    },
+    {
+      "id": "diseno",
+      "titulo": "Diseño y reservas"
+    },
+    {
+      "id": "operacion",
+      "titulo": "Plan y operación"
+    },
+    {
+      "id": "negocio",
+      "titulo": "Economía y cierre"
+    }
+  ],
+  "etapas": [
+    {
+      "id": "P00",
+      "carril": "datos",
+      "titulo": "Proyecto y topografía base",
+      "corto": "Proyecto",
+      "resumen": "Abrir el proyecto de Studio RM, leer y escribir las tablas .dm, cargar los datos de texto, armar la topografía y cuadrar el modelo contra el origen antes de calcular nada.",
+      "entradas": [
+        "Collares, survey y ensayes en CSV o texto",
+        "Topografía (puntos o strings)",
+        "Modelo de bloques de origen"
+      ],
+      "salidas": [
+        "Proyecto .rmproj",
+        "Tablas .dm cargadas",
+        "DTM de la topografía"
+      ],
+      "depende": [],
+      "subtareas": [
+        {
+          "id": "P00.01",
+          "que": "Abrir o crear el proyecto y fijar su carpeta de trabajo",
+          "entradas": "carpeta del proyecto",
+          "salidas": "proyecto activo (.rmproj)",
+          "mineplan": "objetos COM DmApplication y DmProject; carpeta y título con oDmApp.ActiveProject.Folder y .Title",
+          "funciones": [
+            "DmApplication",
+            "DmProject",
+            "oDmApp.ActiveProject.Folder",
+            "oDmApp.ActiveProject.Title"
+          ],
+          "flujo": [
+            "A02"
+          ],
+          "funciones_ids": [
+            "com:StudioRM.exe:DmApplication",
+            "com:StudioRM.exe:DmProject",
+            "com:script:oDmApp.ActiveProject.Folder",
+            "com:script:oDmApp.ActiveProject.Title"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 4 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P00.02",
+          "que": "Leer tablas .dm sin abrir Studio RM",
+          "entradas": "tabla .dm",
+          "salidas": "filas y columnas en memoria",
+          "mineplan": "COM DmFile: IDmTable (Open, GetRowCount, GetColumn, GetNextRow, Close)",
+          "funciones": [
+            "IDmTable.Open",
+            "IDmTable.GetRowCount",
+            "IDmTable.GetColumn",
+            "IDmTable.GetFirstRow",
+            "IDmTable.GetNextRow",
+            "IDmTable.Close"
+          ],
+          "flujo": [
+            "A01"
+          ],
+          "funciones_ids": [
+            "archivo:IDmTable.Close",
+            "archivo:IDmTable.GetColumn",
+            "archivo:IDmTable.GetFirstRow",
+            "archivo:IDmTable.GetNextRow",
+            "archivo:IDmTable.GetRowCount",
+            "archivo:IDmTable.Open"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 6 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P00.03",
+          "que": "Crear y escribir tablas .dm (esquema, columnas y filas)",
+          "entradas": "lista de campos y filas",
+          "salidas": "tabla .dm nueva",
+          "mineplan": "COM DmFile: IDmTable.Create e IDmSchema (AddNumericColumn, AddStringColumn); filas con AddRow y SetColumn; FlushChanges guarda",
+          "funciones": [
+            "IDmTable.Create",
+            "IDmSchema.AddNumericColumn",
+            "IDmSchema.AddStringColumn",
+            "IDmTable.AddRow",
+            "IDmTable.SetColumn",
+            "IDmTable.FlushChanges"
+          ],
+          "flujo": [
+            "A01"
+          ],
+          "funciones_ids": [
+            "archivo:IDmSchema.AddNumericColumn",
+            "archivo:IDmSchema.AddStringColumn",
+            "archivo:IDmTable.AddRow",
+            "archivo:IDmTable.Create",
+            "archivo:IDmTable.FlushChanges",
+            "archivo:IDmTable.SetColumn"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 6 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P00.04",
+          "que": "Cargar CSV o texto a una tabla .dm",
+          "entradas": "CSV o texto",
+          "salidas": "tabla .dm cargada",
+          "mineplan": "proceso INPFIL (entrada de datos en formato libre) o driver TEXT por IDmDSDIE3.ImportFile",
+          "funciones": [
+            "INPFIL",
+            "TEXT",
+            "IDmDSDIE3.ImportFile"
+          ],
+          "flujo": [
+            "A03"
+          ],
+          "funciones_ids": [
+            "com:IDmDSDIE3.ImportFile",
+            "com:IDmDSDIE3.ImportFile[put]",
+            "driver:TEXT",
+            "proceso:INPFIL"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 4 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P00.05",
+          "que": "Importar modelos y datos de otros programas (Vulcan, MineSight, Surpac, CAD)",
+          "entradas": "archivo del otro programa",
+          "salidas": "tablas .dm",
+          "mineplan": "Data Source Drivers VULCAN, MineSight, SURPAC y CAD por IDmDSDIE3.ImportFile",
+          "funciones": [
+            "VULCAN",
+            "MineSight",
+            "SURPAC",
+            "CAD",
+            "IDmDSDIE3.ImportFile"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "com:IDmDSDIE3.ImportFile",
+            "com:IDmDSDIE3.ImportFile[put]",
+            "driver:CAD",
+            "driver:MineSight",
+            "driver:SURPAC",
+            "driver:VULCAN"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 6 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P00.06",
+          "que": "Listar campos, rangos y registros de una tabla",
+          "entradas": "tabla .dm",
+          "salidas": "conteos y rangos por campo",
+          "mineplan": "procesos DDLIST (definición de datos), LIST y STATS; mínimos y máximos por IDmTable.GetColumnMin y GetColumnMax",
+          "funciones": [
+            "DDLIST",
+            "LIST",
+            "STATS",
+            "IDmTable.GetColumnMin",
+            "IDmTable.GetColumnMax"
+          ],
+          "flujo": [
+            "A04"
+          ],
+          "funciones_ids": [
+            "archivo:IDmTable.GetColumnMax",
+            "archivo:IDmTable.GetColumnMin",
+            "proceso:DDLIST",
+            "proceso:LIST",
+            "proceso:STATS"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 5 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P00.07",
+          "que": "Topografía a superficie triangulada (DTM)",
+          "entradas": "puntos o strings de topografía",
+          "salidas": "wireframe DTM",
+          "mineplan": "proceso SURTRI (genera un DTM wireframe); comandos make-dtm-from-objects y dtm-create",
+          "funciones": [
+            "SURTRI",
+            "make-dtm-from-objects",
+            "dtm-create"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:dtm-create",
+            "comando:make-dtm-from-objects",
+            "proceso:SURTRI"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P00.08",
+          "que": "Cortar el modelo por la topografía y cubicar",
+          "entradas": "modelo de bloques y DTM",
+          "salidas": "modelo actualizado y volúmenes de corte y relleno",
+          "mineplan": "proceso DTMMOD (actualiza el modelo con un DTM y evalúa corte y relleno); SELTRI selecciona registros dentro o fuera de la superficie",
+          "funciones": [
+            "DTMMOD",
+            "SELTRI"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:DTMMOD",
+            "proceso:SELTRI"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P00.09",
+          "que": "Cuadrar ley y tonelaje del modelo contra el origen",
+          "entradas": "modelo cargado y cifras del origen",
+          "salidas": "tonelaje y ley por corte",
+          "mineplan": "proceso TONGRAD (tonelaje y ley de un modelo) y REPORT (tabla a medida)",
+          "funciones": [
+            "TONGRAD",
+            "REPORT"
+          ],
+          "flujo": [
+            "E01"
+          ],
+          "funciones_ids": [
+            "proceso:REPORT",
+            "proceso:TONGRAD"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "planeado": 4,
+        "definido": 5
+      }
+    },
+    {
+      "id": "P01",
+      "carril": "datos",
+      "titulo": "Exploración y sondajes",
+      "corto": "Sondajes",
+      "resumen": "Cargar collares, survey y ensayes, calcular el desurvey, validar la base y compositar; con estadística, malla y desagrupamiento.",
+      "entradas": [
+        "Collares",
+        "Survey",
+        "Ensayes y litología"
+      ],
+      "salidas": [
+        "Sondajes desurveyados",
+        "Compósitos",
+        "Estadística de ensayes"
+      ],
+      "depende": [
+        "P00"
+      ],
+      "subtareas": [
+        {
+          "id": "P01.01",
+          "que": "Dar formato a collares, survey y ensayes (campos, orden y unión de tablas)",
+          "entradas": "tablas de origen",
+          "salidas": "tablas con los campos que pide Datamine",
+          "mineplan": "procesos EXTRA y GENTRA (transforman campos), ASTRAN (pasa ensayes a la tabla), SORTX, JOIN y APPEND",
+          "funciones": [
+            "EXTRA",
+            "GENTRA",
+            "ASTRAN",
+            "SORTX",
+            "JOIN",
+            "APPEND"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:APPEND",
+            "proceso:ASTRAN",
+            "proceso:EXTRA",
+            "proceso:GENTRA",
+            "proceso:JOIN",
+            "proceso:SORTX"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 6 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.02",
+          "que": "Cargar collares, survey y ensayes a tablas .dm",
+          "entradas": "CSV de collar, survey y ensaye",
+          "salidas": "tres tablas .dm",
+          "mineplan": "proceso INPFIL y driver TEXT; ensayes con ASTRAN",
+          "funciones": [
+            "INPFIL",
+            "TEXT",
+            "ASTRAN"
+          ],
+          "flujo": [
+            "A03"
+          ],
+          "funciones_ids": [
+            "driver:TEXT",
+            "proceso:ASTRAN",
+            "proceso:INPFIL"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.03",
+          "que": "Unir collar, survey y ensayes y calcular el desurvey",
+          "entradas": "collares, survey y ensayes",
+          "salidas": "muestras con coordenadas X, Y, Z",
+          "mineplan": "procesos HOLES3D (muestras con ubicación espacial independiente) y DESURV",
+          "funciones": [
+            "HOLES3D",
+            "DESURV"
+          ],
+          "flujo": [
+            "B01"
+          ],
+          "funciones_ids": [
+            "proceso:DESURV",
+            "proceso:HOLES3D"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.04",
+          "que": "Validar la base cargada (campos, valores y consistencia)",
+          "entradas": "tablas de sondajes",
+          "salidas": "informe de errores",
+          "mineplan": "proceso VALIDA (valida campos entre sí), STATS y LIST",
+          "funciones": [
+            "VALIDA",
+            "STATS",
+            "LIST"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:LIST",
+            "proceso:STATS",
+            "proceso:VALIDA"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.05",
+          "que": "Corregir ensayes, editar pozos y codificar tramos",
+          "entradas": "base cargada",
+          "salidas": "base corregida",
+          "mineplan": "comandos interactive-dh-editor y edit-dh-attributes; proceso EXTRA para códigos",
+          "funciones": [
+            "interactive-dh-editor",
+            "edit-dh-attributes",
+            "EXTRA"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:edit-dh-attributes",
+            "comando:interactive-dh-editor",
+            "proceso:EXTRA"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.06",
+          "que": "Plano de collares y control de la malla",
+          "entradas": "collares",
+          "salidas": "plano y error esperado por malla",
+          "mineplan": "comando display-drillholes; proceso DRILGRID (error esperado según el tamaño de malla); PLOTSI (dispersión XY con anotación)",
+          "funciones": [
+            "display-drillholes",
+            "DRILGRID",
+            "PLOTSI"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:display-drillholes",
+            "proceso:DRILGRID",
+            "proceso:PLOTSI"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.07",
+          "que": "Vista 3D de sondajes pintada por campo",
+          "entradas": "sondajes desurveyados",
+          "salidas": "vista de sondajes en 3D",
+          "mineplan": "comandos display-drillholes, quick-color-drillholes, set-dh-display-params, drillhole-display-change, drillhole-display-show y drillhole-display-hide; proceso ISOHOL (vista isométrica)",
+          "funciones": [
+            "display-drillholes",
+            "quick-color-drillholes",
+            "set-dh-display-params",
+            "drillhole-display-change",
+            "drillhole-display-show",
+            "drillhole-display-hide",
+            "ISOHOL"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:display-drillholes",
+            "comando:drillhole-display-change",
+            "comando:drillhole-display-hide",
+            "comando:drillhole-display-show",
+            "comando:quick-color-drillholes",
+            "comando:set-dh-display-params",
+            "proceso:ISOHOL"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 7 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.08",
+          "que": "Compositar por largo, banco o criterio de mineral y estéril",
+          "entradas": "ensayes desurveyados",
+          "salidas": "compósitos",
+          "mineplan": "procesos COMPDH (a lo largo del pozo), COMPBE (por banco), COMPBR (por banco con recuperación selectiva), COMPSE (optimiza el intervalo por mineral y estéril) y MINWID; comando composite-drillholes (compositor interactivo)",
+          "funciones": [
+            "COMPDH",
+            "COMPBE",
+            "COMPBR",
+            "COMPSE",
+            "MINWID",
+            "composite-drillholes"
+          ],
+          "flujo": [
+            "B02"
+          ],
+          "funciones_ids": [
+            "comando:composite-drillholes",
+            "proceso:COMPBE",
+            "proceso:COMPBR",
+            "proceso:COMPDH",
+            "proceso:COMPSE",
+            "proceso:MINWID"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 6 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.09",
+          "que": "Tratar compósitos (modificar valores, ordenar y extraer)",
+          "entradas": "compósitos",
+          "salidas": "compósitos tratados",
+          "mineplan": "procesos COMREV (modifica cada compósito en su sitio), SORTX y EXTRA",
+          "funciones": [
+            "COMREV",
+            "SORTX",
+            "EXTRA"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:COMREV",
+            "proceso:EXTRA",
+            "proceso:SORTX"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.10",
+          "que": "Estadística, histograma y curva de probabilidad de ensayes y compósitos",
+          "entradas": "ensayes o compósitos",
+          "salidas": "estadísticos, histogramas y gráficos PP/QQ",
+          "mineplan": "procesos STATS, HISTOG, HISFIT, PPQQPLOT, PLOTHI y QUANTILE",
+          "funciones": [
+            "STATS",
+            "HISTOG",
+            "HISFIT",
+            "PPQQPLOT",
+            "PLOTHI",
+            "QUANTILE"
+          ],
+          "flujo": [
+            "B03"
+          ],
+          "funciones_ids": [
+            "proceso:HISFIT",
+            "proceso:HISTOG",
+            "proceso:PLOTHI",
+            "proceso:PPQQPLOT",
+            "proceso:QUANTILE",
+            "proceso:STATS"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 6 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.11",
+          "que": "Espaciamiento de la malla y desagrupamiento",
+          "entradas": "compósitos",
+          "salidas": "pesos de desagrupamiento",
+          "mineplan": "procesos DECLUST y DRILGRID",
+          "funciones": [
+            "DECLUST",
+            "DRILGRID"
+          ],
+          "flujo": [
+            "B03"
+          ],
+          "funciones_ids": [
+            "proceso:DECLUST",
+            "proceso:DRILGRID"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.12",
+          "que": "Intersecciones de sondajes con wireframes",
+          "entradas": "sondajes y wireframes",
+          "salidas": "puntos de intersección con atributos",
+          "mineplan": "comando intersect-drillholes-wireframes (calcula dónde los sondajes cortan las superficies del wireframe)",
+          "funciones": [
+            "intersect-drillholes-wireframes"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:intersect-drillholes-wireframes"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P01.13",
+          "que": "Proyectar sondajes nuevos (relleno o exploración)",
+          "entradas": "strings de diseño",
+          "salidas": "sondajes proyectados en memoria",
+          "mineplan": "comandos string-to-drillhole (convierte una string en sondaje) y create-new-drillhole-object",
+          "funciones": [
+            "string-to-drillhole",
+            "create-new-drillhole-object"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:create-new-drillhole-object",
+            "comando:string-to-drillhole"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "definido": 6,
+        "planeado": 7
+      }
+    },
+    {
+      "id": "P02",
+      "carril": "datos",
+      "titulo": "Modelamiento geológico",
+      "corto": "Geología",
+      "resumen": "Interpretar secciones, enlazar strings en superficies y sólidos, verificarlos y cubicarlos, y codificar el modelo de bloques con ellos.",
+      "entradas": [
+        "Sondajes y compósitos",
+        "Secciones interpretadas"
+      ],
+      "salidas": [
+        "Wireframes cerrados",
+        "Modelo codificado por dominio"
+      ],
+      "depende": [
+        "P01"
+      ],
+      "subtareas": [
+        {
+          "id": "P02.01",
+          "que": "Datos estructurales en estereoredes",
+          "entradas": "orientaciones de fallas, vetas y contactos",
+          "salidas": "proyecciones y polos",
+          "mineplan": "módulo Stereonet y comandos stereo-open y stereo-close",
+          "funciones": [
+            "Stereonet",
+            "stereo-open",
+            "stereo-close"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:stereo-close",
+            "comando:stereo-open",
+            "modulo:Stereonet"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.02",
+          "que": "Interpretar en secciones: digitalizar strings de veta, estrato o contacto",
+          "entradas": "sondajes y secciones",
+          "salidas": "strings de interpretación",
+          "mineplan": "comandos new-string, add-segment-to-string, close-string, drillhole-to-string y write-all-strings",
+          "funciones": [
+            "new-string",
+            "add-segment-to-string",
+            "close-string",
+            "drillhole-to-string",
+            "write-all-strings"
+          ],
+          "flujo": [
+            "C01"
+          ],
+          "funciones_ids": [
+            "comando:add-segment-to-string",
+            "comando:close-string",
+            "comando:drillhole-to-string",
+            "comando:new-string",
+            "comando:write-all-strings"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 5 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.03",
+          "que": "Enlazar strings en superficies y sólidos",
+          "entradas": "strings de secciones",
+          "salidas": "wireframe",
+          "mineplan": "comandos link-strings, link-multiple-strings y link-boundary; procesos LINK3D y LINKPE",
+          "funciones": [
+            "link-strings",
+            "link-multiple-strings",
+            "link-boundary",
+            "LINK3D",
+            "LINKPE"
+          ],
+          "flujo": [
+            "C02"
+          ],
+          "funciones_ids": [
+            "comando:link-boundary",
+            "comando:link-multiple-strings",
+            "comando:link-strings",
+            "proceso:LINK3D",
+            "proceso:LINKPE"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 5 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.04",
+          "que": "Superficie o envolvente desde puntos",
+          "entradas": "puntos de contacto",
+          "salidas": "superficie extendida",
+          "mineplan": "módulo Reshaper (wireframe desde puntos); procesos WFTREND (DTM extendido más allá de los datos) y TREND (superficie polinómica)",
+          "funciones": [
+            "Reshaper",
+            "WFTREND",
+            "TREND"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "modulo:Reshaper",
+            "proceso:TREND",
+            "proceso:WFTREND"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.05",
+          "que": "Espesor verdadero de vetas",
+          "entradas": "muestras",
+          "salidas": "espesor verdadero por muestra",
+          "mineplan": "proceso TRUETHK",
+          "funciones": [
+            "TRUETHK"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:TRUETHK"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.06",
+          "que": "Modelo implícito de vetas, estratos y envolventes de ley",
+          "entradas": "sondajes",
+          "salidas": "sólidos implícitos",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "ninguna fila del mapa (1 772 funciones) ni tema de la ayuda cubre esto.",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.07",
+          "que": "Fallas locales que cortan los sólidos",
+          "entradas": "sólidos y planos de falla",
+          "salidas": "sólidos cortados",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "ninguna fila del mapa (1 772 funciones) ni tema de la ayuda cubre esto.",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.08",
+          "que": "Verificar y cerrar los sólidos",
+          "entradas": "wireframe",
+          "salidas": "sólido válido",
+          "mineplan": "comandos wireframe-verify (triangula y revisa normales y bordes) y wireframe-clean (corrige lo detectado); proceso CHKTRI",
+          "funciones": [
+            "wireframe-verify",
+            "wireframe-clean",
+            "CHKTRI"
+          ],
+          "flujo": [
+            "C03"
+          ],
+          "funciones_ids": [
+            "comando:wireframe-clean",
+            "comando:wireframe-verify",
+            "proceso:CHKTRI"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.09",
+          "que": "Operaciones entre sólidos (unión, intersección y diferencia)",
+          "entradas": "dos o más sólidos",
+          "salidas": "sólido resultante",
+          "mineplan": "comandos wireframe-union, wireframe-intersection, wireframe-difference y wireframe-solid-hull; proceso ADDTRI",
+          "funciones": [
+            "wireframe-union",
+            "wireframe-intersection",
+            "wireframe-difference",
+            "wireframe-solid-hull",
+            "ADDTRI"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:wireframe-difference",
+            "comando:wireframe-intersection",
+            "comando:wireframe-solid-hull",
+            "comando:wireframe-union",
+            "proceso:ADDTRI"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 5 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.10",
+          "que": "Volumen del sólido",
+          "entradas": "sólido cerrado",
+          "salidas": "volumen",
+          "mineplan": "comando wireframe-volume y proceso TRIVOL",
+          "funciones": [
+            "wireframe-volume",
+            "TRIVOL"
+          ],
+          "flujo": [
+            "C03"
+          ],
+          "funciones_ids": [
+            "comando:wireframe-volume",
+            "proceso:TRIVOL"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.11",
+          "que": "Prototipo del modelo de bloques",
+          "entradas": "límites y tamaño de celda",
+          "salidas": "modelo vacío con campos estándar",
+          "mineplan": "proceso PROTOM; comando create-model-prototype; COM IDmSchema.CreateModelFile",
+          "funciones": [
+            "PROTOM",
+            "create-model-prototype",
+            "IDmSchema.CreateModelFile"
+          ],
+          "flujo": [
+            "D01"
+          ],
+          "funciones_ids": [
+            "archivo:IDmSchema.CreateModelFile",
+            "comando:create-model-prototype",
+            "proceso:PROTOM"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.12",
+          "que": "Rellenar el modelo con celdas desde wireframes",
+          "entradas": "prototipo y sólidos",
+          "salidas": "modelo con celdas y subceldas",
+          "mineplan": "procesos TRIFIL y WIREFILL; comando model-from-multiple-wireframes",
+          "funciones": [
+            "TRIFIL",
+            "WIREFILL",
+            "model-from-multiple-wireframes"
+          ],
+          "flujo": [
+            "D02"
+          ],
+          "funciones_ids": [
+            "comando:model-from-multiple-wireframes",
+            "proceso:TRIFIL",
+            "proceso:WIREFILL"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.13",
+          "que": "Codificar modelo, compósitos y sondajes con wireframes",
+          "entradas": "modelo, muestras y sólidos",
+          "salidas": "campo de código por dominio",
+          "mineplan": "procesos WFCODE (codifica puntos, celdas o muestras con valores de wireframes), SELWF y SELTRI",
+          "funciones": [
+            "WFCODE",
+            "SELWF",
+            "SELTRI"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:SELTRI",
+            "proceso:SELWF",
+            "proceso:WFCODE"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.14",
+          "que": "Codificar el modelo con perímetros en planta o sección",
+          "entradas": "modelo y perímetros",
+          "salidas": "celdas codificadas",
+          "mineplan": "procesos PERFIL (llena un perímetro con celdas y subceldas), SELPER y SELEXY",
+          "funciones": [
+            "PERFIL",
+            "SELPER",
+            "SELEXY"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:PERFIL",
+            "proceso:SELEXY",
+            "proceso:SELPER"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.15",
+          "que": "Subceldas y reblocking",
+          "entradas": "modelo",
+          "salidas": "modelo reblocado o dividido",
+          "mineplan": "procesos REBLOCK y MODSPLIT (divide un modelo con un wireframe)",
+          "funciones": [
+            "REBLOCK",
+            "MODSPLIT"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:MODSPLIT",
+            "proceso:REBLOCK"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P02.16",
+          "que": "Definir el dominio de estimación combinando códigos",
+          "entradas": "campos de código",
+          "salidas": "campo de dominio",
+          "mineplan": "procesos EXTRA y GENTRA",
+          "funciones": [
+            "EXTRA",
+            "GENTRA"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:EXTRA",
+            "proceso:GENTRA"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "planeado": 9,
+        "definido": 5,
+        "falta": 2
+      }
+    },
+    {
+      "id": "P03",
+      "carril": "datos",
+      "titulo": "Estimación y categorización de recursos",
+      "corto": "Recursos",
+      "resumen": "Variografía, interpolación, validación, categorización y las tablas de recursos por dominio y ley de corte.",
+      "entradas": [
+        "Compósitos por dominio",
+        "Modelo codificado"
+      ],
+      "salidas": [
+        "Modelo estimado",
+        "Categorías de recurso",
+        "Tablas ley-tonelaje"
+      ],
+      "depende": [
+        "P01",
+        "P02"
+      ],
+      "subtareas": [
+        {
+          "id": "P03.01",
+          "que": "Variografía experimental y ajuste",
+          "entradas": "compósitos",
+          "salidas": "variogramas y modelo ajustado",
+          "mineplan": "procesos VGRAM (variogramas y cruzados), VARFIT (ajuste interactivo) y ANISOANG (ángulos de anisotropía para ESTIMA)",
+          "funciones": [
+            "VGRAM",
+            "VARFIT",
+            "ANISOANG"
+          ],
+          "flujo": [
+            "D03"
+          ],
+          "funciones_ids": [
+            "proceso:ANISOANG",
+            "proceso:VARFIT",
+            "proceso:VGRAM"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.02",
+          "que": "Estadística bivariada",
+          "entradas": "compósitos",
+          "salidas": "correlaciones y análisis de varianza",
+          "mineplan": "procesos CORREL, ANOVA1 y PLOTSI",
+          "funciones": [
+            "CORREL",
+            "ANOVA1",
+            "PLOTSI"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:ANOVA1",
+            "proceso:CORREL",
+            "proceso:PLOTSI"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.03",
+          "que": "Interpolar leyes (kriging, inverso de la distancia, indicadores)",
+          "entradas": "compósitos, modelo y parámetros",
+          "salidas": "modelo con leyes estimadas",
+          "mineplan": "procesos ESTIMA (métodos de estimación de leyes), INDEST (indicadores), QUICKEST y GRADE",
+          "funciones": [
+            "ESTIMA",
+            "INDEST",
+            "QUICKEST",
+            "GRADE"
+          ],
+          "flujo": [
+            "D04"
+          ],
+          "funciones_ids": [
+            "proceso:ESTIMA",
+            "proceso:GRADE",
+            "proceso:INDEST",
+            "proceso:QUICKEST"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 4 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.04",
+          "que": "Validar la estimación (validación cruzada, swath y número de sondajes)",
+          "entradas": "modelo estimado",
+          "salidas": "gráficos y estadísticos de validación",
+          "mineplan": "procesos XVALID, SWATHPLT y BHCOUNT (sondajes usados por celda)",
+          "funciones": [
+            "XVALID",
+            "SWATHPLT",
+            "BHCOUNT"
+          ],
+          "flujo": [
+            "D05"
+          ],
+          "funciones_ids": [
+            "proceso:BHCOUNT",
+            "proceso:SWATHPLT",
+            "proceso:XVALID"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.05",
+          "que": "Simulación condicional",
+          "entradas": "compósitos",
+          "salidas": "modelos simulados",
+          "mineplan": "procesos NSCORE (transformación normal), SGSIM (simulación gaussiana secuencial), GAUSAN y CSMODEL",
+          "funciones": [
+            "NSCORE",
+            "SGSIM",
+            "GAUSAN",
+            "CSMODEL"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:CSMODEL",
+            "proceso:GAUSAN",
+            "proceso:NSCORE",
+            "proceso:SGSIM"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 4 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.06",
+          "que": "Recursos recuperables (condicionamiento uniforme)",
+          "entradas": "modelo estimado",
+          "salidas": "curvas ley-tonelaje recuperables",
+          "mineplan": "módulo Uniform_Conditioning; proceso GRTON (ley y tonelaje desde la anamorfosis gaussiana)",
+          "funciones": [
+            "Uniform_Conditioning",
+            "GRTON"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "modulo:Uniform_Conditioning",
+            "proceso:GRTON"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.07",
+          "que": "Categorizar (medido, indicado, inferido)",
+          "entradas": "modelo estimado",
+          "salidas": "campo de categoría",
+          "mineplan": "procesos RESCAT (categorías según la distancia a las muestras) y MODCONF (confianza de ley, tonelaje y metal)",
+          "funciones": [
+            "RESCAT",
+            "MODCONF"
+          ],
+          "flujo": [
+            "D06"
+          ],
+          "funciones_ids": [
+            "proceso:MODCONF",
+            "proceso:RESCAT"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.08",
+          "que": "Estadística del modelo por dominio",
+          "entradas": "modelo",
+          "salidas": "estadísticos por dominio",
+          "mineplan": "procesos STATS y TONGRAD",
+          "funciones": [
+            "STATS",
+            "TONGRAD"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:STATS",
+            "proceso:TONGRAD"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.09",
+          "que": "Ley y tonelaje por dominio y categoría",
+          "entradas": "modelo",
+          "salidas": "tabla ley-tonelaje",
+          "mineplan": "procesos TONGRAD, MODRES (tabla RESULTS de reservas del modelo) y TABRES",
+          "funciones": [
+            "TONGRAD",
+            "MODRES",
+            "TABRES"
+          ],
+          "flujo": [
+            "E01"
+          ],
+          "funciones_ids": [
+            "proceso:MODRES",
+            "proceso:TABRES",
+            "proceso:TONGRAD"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.10",
+          "que": "Tabla de recursos por material y ley de corte",
+          "entradas": "archivo RESULTS",
+          "salidas": "tabla de recursos",
+          "mineplan": "procesos MODRES, TABRES y REPORT",
+          "funciones": [
+            "MODRES",
+            "TABRES",
+            "REPORT"
+          ],
+          "flujo": [
+            "E02"
+          ],
+          "funciones_ids": [
+            "proceso:MODRES",
+            "proceso:REPORT",
+            "proceso:TABRES"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.11",
+          "que": "Sensibilidad a la ley de corte",
+          "entradas": "modelo",
+          "salidas": "tabla por corte",
+          "mineplan": "procesos TONGRAD y TABRES",
+          "funciones": [
+            "TONGRAD",
+            "TABRES"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:TABRES",
+            "proceso:TONGRAD"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.12",
+          "que": "Plantas y secciones del modelo",
+          "entradas": "modelo",
+          "salidas": "plano o sección contorneada",
+          "mineplan": "procesos PLOTCN (contornos en planta o sección), CONTST (contornos del modelo a un archivo de strings) y comando create-plot-view",
+          "funciones": [
+            "PLOTCN",
+            "CONTST",
+            "create-plot-view"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:create-plot-view",
+            "proceso:CONTST",
+            "proceso:PLOTCN"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P03.13",
+          "que": "Correlación entre elementos y distribución acumulada",
+          "entradas": "modelo",
+          "salidas": "matriz de correlación y gráficos",
+          "mineplan": "procesos CORREL, PCA y PPQQPLOT",
+          "funciones": [
+            "CORREL",
+            "PCA",
+            "PPQQPLOT"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:CORREL",
+            "proceso:PCA",
+            "proceso:PPQQPLOT"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "definido": 11,
+        "planeado": 2
+      }
+    },
+    {
+      "id": "P04",
+      "carril": "diseno",
+      "titulo": "Geotecnia y taludes",
+      "corto": "Geotecnia",
+      "resumen": "Estructuras y atributos geotécnicos que Studio RM calcula; los ángulos de talud los entrega geotecnia.",
+      "entradas": [
+        "Planos estructurales",
+        "Criterios geotécnicos"
+      ],
+      "salidas": [
+        "Atributos geotécnicos"
+      ],
+      "depende": [
+        "P02"
+      ],
+      "subtareas": [
+        {
+          "id": "P04.01",
+          "que": "Ángulos de talud por sector, litología y banco",
+          "entradas": "estudio geotécnico",
+          "salidas": "tabla de ángulos",
+          "mineplan": "— (lo entrega geotecnia)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "dato de entrada del estudio geotécnico; Studio RM no lo calcula",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P04.02",
+          "que": "Familias estructurales y contornos",
+          "entradas": "mediciones estructurales",
+          "salidas": "familias y polos",
+          "mineplan": "módulo Stereonet y comando stereo-open",
+          "funciones": [
+            "Stereonet",
+            "stereo-open"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:stereo-open",
+            "modulo:Stereonet"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P04.03",
+          "que": "Espaciamiento de juntas, frecuencia de fracturas y RQD desde planos",
+          "entradas": "planos seleccionados",
+          "salidas": "atributos y puntos",
+          "mineplan": "comando calculate-geotechnical-attributes (promedios de espaciamiento, frecuencia y RQD; salida a histograma o puntos)",
+          "funciones": [
+            "calculate-geotechnical-attributes"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:calculate-geotechnical-attributes"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P04.04",
+          "que": "Pendiente y defecto angular de superficies de diseño",
+          "entradas": "superficies",
+          "salidas": "mapa de pendiente",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "ninguna fila del mapa (1 772 funciones) ni tema de la ayuda cubre esto.",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "fuera": 1,
+        "planeado": 2,
+        "falta": 1
+      }
+    },
+    {
+      "id": "P05",
+      "carril": "diseno",
+      "titulo": "Valorización económica (NSR)",
+      "corto": "Valor",
+      "resumen": "Precios y recuperaciones son supuestos del estudio; Datamine escribe el valor como campo del modelo y lo resume.",
+      "entradas": [
+        "Modelo estimado",
+        "Precios, recuperaciones y costos"
+      ],
+      "salidas": [
+        "Campo de valor en el modelo"
+      ],
+      "depende": [
+        "P03"
+      ],
+      "subtareas": [
+        {
+          "id": "P05.01",
+          "que": "Precios, TC/RC y penalidades",
+          "entradas": "estudio económico",
+          "salidas": "parámetros",
+          "mineplan": "— (supuesto del estudio)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "supuesto del estudio; no es función del programa",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P05.02",
+          "que": "Recuperaciones por tipo de mineral",
+          "entradas": "estudio metalúrgico",
+          "salidas": "parámetros",
+          "mineplan": "— (supuesto del estudio)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "supuesto del estudio; no es función del programa",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P05.03",
+          "que": "Fórmula NSR por destino",
+          "entradas": "precios y recuperaciones",
+          "salidas": "fórmula",
+          "mineplan": "— (supuesto del estudio)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "supuesto del estudio; no es función del programa",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P05.04",
+          "que": "Escribir NSR y equivalente como campos del modelo",
+          "entradas": "modelo y fórmula",
+          "salidas": "campos NSR y CUEQ",
+          "mineplan": "procesos EXTRA y GENTRA (transforman campos con funciones)",
+          "funciones": [
+            "EXTRA",
+            "GENTRA"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:EXTRA",
+            "proceso:GENTRA"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P05.05",
+          "que": "Estadística y tonelaje del valor",
+          "entradas": "modelo con NSR",
+          "salidas": "estadísticos y tabla por valor",
+          "mineplan": "procesos STATS y TONGRAD",
+          "funciones": [
+            "STATS",
+            "TONGRAD"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:STATS",
+            "proceso:TONGRAD"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P05.06",
+          "que": "Guardar el valor en la tabla del modelo (sobre copia)",
+          "entradas": "tabla del modelo",
+          "salidas": "tabla con el campo escrito",
+          "mineplan": "COM DmFile: IDmTable.SetColumnDouble y FlushChanges",
+          "funciones": [
+            "IDmTable.SetColumnDouble",
+            "IDmTable.FlushChanges"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "archivo:IDmTable.FlushChanges",
+            "archivo:IDmTable.SetColumnDouble"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "fuera": 3,
+        "definido": 3
+      }
+    },
+    {
+      "id": "U01",
+      "carril": "diseno",
+      "titulo": "Diseño subterráneo: labores",
+      "corto": "Labores",
+      "resumen": "Galerías, rampas y chimeneas: sección tipo, eje de control con pendiente, sólido de la labor, verificación y cubicación. Alimenta a Surpac y a Scooplab.",
+      "entradas": [
+        "Wireframes geológicos",
+        "Sección tipo de la labor",
+        "Puntos de acceso y pendiente"
+      ],
+      "salidas": [
+        "Strings de eje",
+        "Wireframes de labores",
+        "Tonelaje y ley por labor"
+      ],
+      "depende": [
+        "P02",
+        "P04"
+      ],
+      "subtareas": [
+        {
+          "id": "U01.01",
+          "que": "Elegir la sección tipo (rectangular, en arco o circular) y asignarla al eje",
+          "entradas": "dimensiones de la labor",
+          "salidas": "sección de galería",
+          "mineplan": "comandos select-cross-section y assign-cross-section",
+          "funciones": [
+            "select-cross-section",
+            "assign-cross-section"
+          ],
+          "flujo": [
+            "F02"
+          ],
+          "funciones_ids": [
+            "comando:assign-cross-section",
+            "comando:select-cross-section"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U01.02",
+          "que": "Eje de galería o rampa con pendiente dada",
+          "entradas": "punto de inicio, azimut, pendiente y radio",
+          "salidas": "string de eje",
+          "mineplan": "comandos create-ramp-string, ramp-between-2-points, ramp-by-three-points, ramp-curve-fit, adjust-to-gradient, smooth-gradient, set-ramp-segment-length y connection-on-grade",
+          "funciones": [
+            "create-ramp-string",
+            "ramp-between-2-points",
+            "ramp-by-three-points",
+            "ramp-curve-fit",
+            "adjust-to-gradient",
+            "smooth-gradient",
+            "set-ramp-segment-length",
+            "connection-on-grade"
+          ],
+          "flujo": [
+            "F01"
+          ],
+          "nota": "ramp-between-2-points, ramp-by-three-points y ramp-curve-fit: el mapa solo trae nombre, atajo y licencia UGM; su página de ayuda es un enlace vacío.",
+          "funciones_ids": [
+            "comando:adjust-to-gradient",
+            "comando:connection-on-grade",
+            "comando:create-ramp-string",
+            "comando:ramp-between-2-points",
+            "comando:ramp-by-three-points",
+            "comando:ramp-curve-fit",
+            "comando:set-ramp-segment-length",
+            "comando:smooth-gradient"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 8 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U01.03",
+          "que": "Unidad y convención de la pendiente",
+          "entradas": "preferencia de diseño",
+          "salidas": "pendiente en grados, % o razón",
+          "mineplan": "comandos set-gradient-convention, gradient-degrees-switch, gradient-percent-switch, gradient-ratio-switch y gradient-positive-up-switch",
+          "funciones": [
+            "set-gradient-convention",
+            "gradient-degrees-switch",
+            "gradient-percent-switch",
+            "gradient-ratio-switch",
+            "gradient-positive-up-switch"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:gradient-degrees-switch",
+            "comando:gradient-percent-switch",
+            "comando:gradient-positive-up-switch",
+            "comando:gradient-ratio-switch",
+            "comando:set-gradient-convention"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 5 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U01.04",
+          "que": "Sólido de la galería desde el eje y la sección",
+          "entradas": "string de eje y sección asignada",
+          "salidas": "wireframe de galería",
+          "mineplan": "comandos link-complete-drive (wireframe coaxial al eje), link-drive-ends, link-drive-in-segments, link-single-outline, outline-drive-in-segments (contornos, no wireframes) y extrude-strings",
+          "funciones": [
+            "link-complete-drive",
+            "link-drive-ends",
+            "link-drive-in-segments",
+            "link-single-outline",
+            "outline-drive-in-segments",
+            "extrude-strings"
+          ],
+          "flujo": [
+            "F02"
+          ],
+          "funciones_ids": [
+            "comando:extrude-strings",
+            "comando:link-complete-drive",
+            "comando:link-drive-ends",
+            "comando:link-drive-in-segments",
+            "comando:link-single-outline",
+            "comando:outline-drive-in-segments"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 6 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U01.05",
+          "que": "Ajustar secciones al levantamiento subterráneo",
+          "entradas": "strings de levantamiento",
+          "salidas": "secciones ajustadas",
+          "mineplan": "comando fit-cross-section (ajusta secciones de galería a strings de levantamiento subterráneo)",
+          "funciones": [
+            "fit-cross-section"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:fit-cross-section"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U01.06",
+          "que": "Chimeneas y ore pass",
+          "entradas": "eje vertical y sección",
+          "salidas": "sólido de chimenea",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [
+            "F03"
+          ],
+          "nota": "Candidatas sin probar: extrude-strings y link-single-outline (comandos de U01.04).",
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "FLUJO.md F03: vía por definir",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U01.07",
+          "que": "Verificar y cerrar los sólidos de labores",
+          "entradas": "wireframes de labores",
+          "salidas": "sólidos válidos",
+          "mineplan": "comandos wireframe-verify y wireframe-clean; proceso CHKTRI",
+          "funciones": [
+            "wireframe-verify",
+            "wireframe-clean",
+            "CHKTRI"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:wireframe-clean",
+            "comando:wireframe-verify",
+            "proceso:CHKTRI"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U01.08",
+          "que": "Volumen de las labores",
+          "entradas": "sólidos cerrados",
+          "salidas": "volumen por labor",
+          "mineplan": "comando wireframe-volume y proceso TRIVOL",
+          "funciones": [
+            "wireframe-volume",
+            "TRIVOL"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:wireframe-volume",
+            "proceso:TRIVOL"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U01.09",
+          "que": "Tonelaje y ley de las labores contra el modelo",
+          "entradas": "sólidos de labor y modelo",
+          "salidas": "tonelaje y ley por labor",
+          "mineplan": "comandos drive-evaluation-switch (con ON, link-complete-drive evalúa al enlazar), evaluate-wireframe, wireframe-dynamic-evaluation y evaluate-set-of-wireframes; procesos TRIVAL y TABRES",
+          "funciones": [
+            "drive-evaluation-switch",
+            "evaluate-wireframe",
+            "wireframe-dynamic-evaluation",
+            "evaluate-set-of-wireframes",
+            "TRIVAL",
+            "TABRES"
+          ],
+          "flujo": [
+            "F06"
+          ],
+          "funciones_ids": [
+            "comando:drive-evaluation-switch",
+            "comando:evaluate-set-of-wireframes",
+            "comando:evaluate-wireframe",
+            "comando:wireframe-dynamic-evaluation",
+            "proceso:TABRES",
+            "proceso:TRIVAL"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 6 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U01.10",
+          "que": "Guardar strings y wireframes en archivo",
+          "entradas": "strings y wireframes en memoria",
+          "salidas": "archivos de strings y de wireframe",
+          "mineplan": "comandos write-all-strings, write-selected-strings y write-wf-data",
+          "funciones": [
+            "write-all-strings",
+            "write-selected-strings",
+            "write-wf-data"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:write-all-strings",
+            "comando:write-selected-strings",
+            "comando:write-wf-data"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "planeado": 9,
+        "falta": 1
+      }
+    },
+    {
+      "id": "U02",
+      "carril": "diseno",
+      "titulo": "Tajeos y reservas minables subterráneas",
+      "corto": "Tajeos",
+      "resumen": "Formas minables de tajeo, volumen mínimo, rampa óptima entre accesos, dilución y reserva del tajeo.",
+      "entradas": [
+        "Modelo de bloques estimado",
+        "Ley de corte",
+        "Labores de acceso"
+      ],
+      "salidas": [
+        "Tajeos óptimos",
+        "Reserva subterránea"
+      ],
+      "depende": [
+        "U01",
+        "P03"
+      ],
+      "subtareas": [
+        {
+          "id": "U02.01",
+          "que": "Forma, tamaño y ubicación óptimos de tajeos",
+          "entradas": "modelo con leyes o valores",
+          "salidas": "tajeos optimizados",
+          "mineplan": "comando mineable-shape-optimizer (abre el asistente MSO) y módulo MSO",
+          "funciones": [
+            "mineable-shape-optimizer",
+            "MSO"
+          ],
+          "flujo": [
+            "F04"
+          ],
+          "funciones_ids": [
+            "comando:mineable-shape-optimizer",
+            "modulo:MSO"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U02.02",
+          "que": "Marcar bloques que cumplen el volumen mínimo de tajeo",
+          "entradas": "modelo y dimensiones mínimas",
+          "salidas": "modelo con bloques marcados",
+          "mineplan": "procesos STPMOD y MODENV (marcan bloques que, solos o con vecinos, cumplen la ley o el valor mínimo en el volumen mínimo)",
+          "funciones": [
+            "STPMOD",
+            "MODENV"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:MODENV",
+            "proceso:STPMOD"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U02.03",
+          "que": "Secuencia de extracción de zonas satélite",
+          "entradas": "modelo de MODENV",
+          "salidas": "secuencia y economía",
+          "mineplan": "proceso ENVSEQ (evalúa la economía de zonas satélite con desarrollo y acceso)",
+          "funciones": [
+            "ENVSEQ"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:ENVSEQ"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U02.04",
+          "que": "Ancho mínimo de minado",
+          "entradas": "perímetros o muestras",
+          "salidas": "perímetros expandidos o intervalos",
+          "mineplan": "procesos EXPMMW (expande perímetros al ancho mínimo) y MINWID (compósitos de mineral y estéril con ancho mínimo)",
+          "funciones": [
+            "EXPMMW",
+            "MINWID"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:EXPMMW",
+            "proceso:MINWID"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U02.05",
+          "que": "Rampa óptima entre accesos",
+          "entradas": "puntos de acceso, pendiente máxima y radio",
+          "salidas": "trayecto de rampa optimizado",
+          "mineplan": "módulo Decline_Optimizer (trayecto que pasa por puntos 3D con pendiente máxima y radio controlado)",
+          "funciones": [
+            "Decline_Optimizer"
+          ],
+          "flujo": [
+            "F05"
+          ],
+          "nota": "La ayuda (Decline_Optimizer\\radius_and_gradient) nombra el comando optimize-decline, que no está en el mapa.",
+          "funciones_ids": [
+            "modulo:Decline_Optimizer"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U02.06",
+          "que": "Evaluar los tajeos contra el modelo",
+          "entradas": "sólidos de tajeo y modelo",
+          "salidas": "tonelaje y ley por tajeo",
+          "mineplan": "comandos evaluate-wireframe y wireframe-dynamic-evaluation; procesos TRIVAL y TABRES",
+          "funciones": [
+            "evaluate-wireframe",
+            "wireframe-dynamic-evaluation",
+            "TRIVAL",
+            "TABRES"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:evaluate-wireframe",
+            "comando:wireframe-dynamic-evaluation",
+            "proceso:TABRES",
+            "proceso:TRIVAL"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 4 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U02.07",
+          "que": "Dilución y pérdidas",
+          "entradas": "modelo y tajeos",
+          "salidas": "modelo diluido",
+          "mineplan": "procesos DILUTE (envolventes de dilución en el pozo) y DILUTMOD (diluye un modelo)",
+          "funciones": [
+            "DILUTE",
+            "DILUTMOD"
+          ],
+          "flujo": [
+            "E03"
+          ],
+          "funciones_ids": [
+            "proceso:DILUTE",
+            "proceso:DILUTMOD"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "U02.08",
+          "que": "Reserva del tajeo por categoría",
+          "entradas": "modelo categorizado",
+          "salidas": "tabla de reservas",
+          "mineplan": "procesos MODRES y TABRES",
+          "funciones": [
+            "MODRES",
+            "TABRES"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:MODRES",
+            "proceso:TABRES"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "planeado": 3,
+        "definido": 5
+      }
+    },
+    {
+      "id": "P06",
+      "carril": "diseno",
+      "titulo": "Optimización de pit",
+      "corto": "Pit óptimo",
+      "resumen": "Solo la preparación está en el mapa; la corrida de Lerchs-Grossmann no.",
+      "entradas": [
+        "Modelo de valor",
+        "Taludes"
+      ],
+      "salidas": [
+        "Pit óptimo"
+      ],
+      "depende": [
+        "P04",
+        "P05"
+      ],
+      "subtareas": [
+        {
+          "id": "P06.01",
+          "que": "Modelo regular para la optimización",
+          "entradas": "modelo de cualquier tipo",
+          "salidas": "modelo de celdas regulares",
+          "mineplan": "procesos REGMOD y REGMOW",
+          "funciones": [
+            "REGMOD",
+            "REGMOW"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:REGMOD",
+            "proceso:REGMOW"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P06.02",
+          "que": "Arcos de ancho mínimo de minado (entrada a Lerchs-Grossmann)",
+          "entradas": "modelo regular",
+          "salidas": "archivo de arcos adicionales",
+          "mineplan": "proceso MINEWD",
+          "funciones": [
+            "MINEWD"
+          ],
+          "flujo": [],
+          "nota": "La descripción de MINEWD dice que su salida entra a LGST; LGST solo aparece en esa página de ayuda.",
+          "funciones_ids": [
+            "proceso:MINEWD"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P06.03",
+          "que": "Correr Lerchs-Grossmann y pits anidados",
+          "entradas": "modelo de valor y arcos",
+          "salidas": "pits por factor de ingreso",
+          "mineplan": "— (LGST no está en el mapa)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "LGST se nombra en la ayuda de MINEWD pero no hay fila en el mapa",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P06.04",
+          "que": "Elegir el pit final y el starter pit",
+          "entradas": "pits anidados",
+          "salidas": "pit final",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "ninguna fila del mapa (1 772 funciones) ni tema de la ayuda cubre esto.",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P06.05",
+          "que": "Traer pits de Whittle",
+          "entradas": "pits de Whittle",
+          "salidas": "pits en Studio RM",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "ninguna fila del mapa (1 772 funciones) ni tema de la ayuda cubre esto.",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "definido": 2,
+        "falta": 3
+      }
+    },
+    {
+      "id": "P07",
+      "carril": "diseno",
+      "titulo": "Diseño de fases, bancos y rampas",
+      "corto": "Fases",
+      "resumen": "Bermas y rampas por comandos de camino; pushbacks y cortes por fase sin función en el mapa.",
+      "entradas": [
+        "Pit óptimo"
+      ],
+      "salidas": [
+        "Fases con bancos y rampas"
+      ],
+      "depende": [
+        "P06"
+      ],
+      "subtareas": [
+        {
+          "id": "P07.01",
+          "que": "Bancos y bermas desde el contorno del fondo",
+          "entradas": "contorno del pit",
+          "salidas": "strings de cresta y berma",
+          "mineplan": "comandos create-road-berm, create-road-berm-inside, create-road-berm-outside y set-berm-width",
+          "funciones": [
+            "create-road-berm",
+            "create-road-berm-inside",
+            "create-road-berm-outside",
+            "set-berm-width"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:create-road-berm",
+            "comando:create-road-berm-inside",
+            "comando:create-road-berm-outside",
+            "comando:set-berm-width"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 4 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P07.02",
+          "que": "Rampas por fase",
+          "entradas": "ejes y pendiente",
+          "salidas": "rampas de pit",
+          "mineplan": "comandos create-road-line, create-road-contour, road-design-string-pair, road-design-string-single y string-to-road",
+          "funciones": [
+            "create-road-line",
+            "create-road-contour",
+            "road-design-string-pair",
+            "road-design-string-single",
+            "string-to-road"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:create-road-contour",
+            "comando:create-road-line",
+            "comando:road-design-string-pair",
+            "comando:road-design-string-single",
+            "comando:string-to-road"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 5 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P07.03",
+          "que": "Cerrar los sólidos de fase",
+          "entradas": "wireframes de fase",
+          "salidas": "sólidos cerrados",
+          "mineplan": "comandos wireframe-verify y wireframe-clean",
+          "funciones": [
+            "wireframe-verify",
+            "wireframe-clean"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:wireframe-clean",
+            "comando:wireframe-verify"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P07.04",
+          "que": "Ancho mínimo de minado por fase",
+          "entradas": "perímetros de fase",
+          "salidas": "perímetros expandidos",
+          "mineplan": "proceso EXPMMW",
+          "funciones": [
+            "EXPMMW"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:EXPMMW"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P07.05",
+          "que": "Plantas y secciones de fases",
+          "entradas": "wireframes de fase",
+          "salidas": "plantas y secciones",
+          "mineplan": "comandos wireframe-section y create-plot-view",
+          "funciones": [
+            "wireframe-section",
+            "create-plot-view"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:create-plot-view",
+            "comando:wireframe-section"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P07.06",
+          "que": "Pushbacks desde los pits anidados y cortes de minado por fase",
+          "entradas": "pits anidados",
+          "salidas": "fases",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "ninguna fila del mapa (1 772 funciones) ni tema de la ayuda cubre esto.",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "planeado": 4,
+        "definido": 1,
+        "falta": 1
+      }
+    },
+    {
+      "id": "P08",
+      "carril": "diseno",
+      "titulo": "Reservas minables",
+      "corto": "Reservas",
+      "resumen": "Reservas por pit y por banco, dilución y categorías, con los procesos de tabulación de Datamine.",
+      "entradas": [
+        "Fases o tajeos",
+        "Modelo categorizado"
+      ],
+      "salidas": [
+        "Tabla de reservas"
+      ],
+      "depende": [
+        "P07",
+        "U02",
+        "P03"
+      ],
+      "subtareas": [
+        {
+          "id": "P08.01",
+          "que": "Reservas por pit o fase con la tabulación de Datamine",
+          "entradas": "pit wireframe y modelo",
+          "salidas": "modelo en pit y RESULTS",
+          "mineplan": "procesos PITMOD (modelo en pit y evaluación banco por banco), PITRES y MODRES",
+          "funciones": [
+            "PITMOD",
+            "PITRES",
+            "MODRES"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:MODRES",
+            "proceso:PITMOD",
+            "proceso:PITRES"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P08.02",
+          "que": "Reservas por banco",
+          "entradas": "modelo en pit",
+          "salidas": "tabla por banco",
+          "mineplan": "procesos PITMOD y PITRES",
+          "funciones": [
+            "PITMOD",
+            "PITRES"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:PITMOD",
+            "proceso:PITRES"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P08.03",
+          "que": "Dilución y pérdidas operativas",
+          "entradas": "modelo",
+          "salidas": "modelo diluido",
+          "mineplan": "procesos DILUTE y DILUTMOD",
+          "funciones": [
+            "DILUTE",
+            "DILUTMOD"
+          ],
+          "flujo": [
+            "E03"
+          ],
+          "funciones_ids": [
+            "proceso:DILUTE",
+            "proceso:DILUTMOD"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P08.04",
+          "que": "Reservas probadas y probables",
+          "entradas": "modelo categorizado",
+          "salidas": "tabla por categoría",
+          "mineplan": "procesos RESCAT y TABRES",
+          "funciones": [
+            "RESCAT",
+            "TABRES"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:RESCAT",
+            "proceso:TABRES"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "definido": 4
+      }
+    },
+    {
+      "id": "P09",
+      "carril": "diseno",
+      "titulo": "Botaderos, stockpiles e infraestructura",
+      "corto": "Botaderos",
+      "resumen": "El mapa no tiene funciones de botadero ni de stockpile; solo dibujo de huellas, láminas y cubicación entre superficies.",
+      "entradas": [
+        "Reservas del plan"
+      ],
+      "salidas": [
+        "Layout general"
+      ],
+      "depende": [
+        "P08"
+      ],
+      "subtareas": [
+        {
+          "id": "P09.01",
+          "que": "Dimensionar botadero y stockpile",
+          "entradas": "reservas del plan",
+          "salidas": "capacidad requerida",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "ninguna función del mapa menciona botadero ni stockpile",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P09.02",
+          "que": "Diseñar el botadero y su capacidad por cota",
+          "entradas": "superficie y ángulos",
+          "salidas": "botadero con capacidad",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "ninguna función del mapa menciona botadero ni stockpile",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P09.03",
+          "que": "Huellas de planta, chancado y talleres",
+          "entradas": "layout",
+          "salidas": "polígonos sobre la topografía",
+          "mineplan": "comandos new-polygon, rectangle-from-corner-to-corner y project-string-onto-wf",
+          "funciones": [
+            "new-polygon",
+            "rectangle-from-corner-to-corner",
+            "project-string-onto-wf"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:new-polygon",
+            "comando:project-string-onto-wf",
+            "comando:rectangle-from-corner-to-corner"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P09.04",
+          "que": "Lámina del layout general",
+          "entradas": "vista 3D",
+          "salidas": "lámina de plot",
+          "mineplan": "comandos create-plot-view y view-to-plot; proceso PLTLAY",
+          "funciones": [
+            "create-plot-view",
+            "view-to-plot",
+            "PLTLAY"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:create-plot-view",
+            "comando:view-to-plot",
+            "proceso:PLTLAY"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P09.05",
+          "que": "Corte y relleno entre superficies",
+          "entradas": "dos DTM",
+          "salidas": "volúmenes de corte y relleno",
+          "mineplan": "procesos DTMCUT y WEDGEVOL",
+          "funciones": [
+            "DTMCUT",
+            "WEDGEVOL"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:DTMCUT",
+            "proceso:WEDGEVOL"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "fuera": 2,
+        "planeado": 2,
+        "definido": 1
+      }
+    },
+    {
+      "id": "P10",
+      "carril": "operacion",
+      "titulo": "Perforación y voladura",
+      "corto": "Voladura",
+      "resumen": "Mallas de banco y anillos subterráneos con sus comandos; vibración, amarre y exportación a equipos no están en el mapa.",
+      "entradas": [
+        "Fases o labores",
+        "Diseño de anillos"
+      ],
+      "salidas": [
+        "Pozos de voladura"
+      ],
+      "depende": [
+        "P07",
+        "U01"
+      ],
+      "subtareas": [
+        {
+          "id": "P10.01",
+          "que": "Malla de perforación y voladura en banco",
+          "entradas": "contorno de disparo",
+          "salidas": "pozos de producción",
+          "mineplan": "proceso LAYOUT (pozos en un disparo) y comandos blast-layout, blast-layout-from-wf, blast-layout-between-wf y presplit-layout",
+          "funciones": [
+            "LAYOUT",
+            "blast-layout",
+            "blast-layout-from-wf",
+            "blast-layout-between-wf",
+            "presplit-layout"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:blast-layout",
+            "comando:blast-layout-between-wf",
+            "comando:blast-layout-from-wf",
+            "comando:presplit-layout",
+            "proceso:LAYOUT"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 5 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P10.02",
+          "que": "Anillos de perforación subterráneos",
+          "entradas": "labores de perforación",
+          "salidas": "pozos en anillos",
+          "mineplan": "proceso RINGS (diseño interactivo de anillos de pozos)",
+          "funciones": [
+            "RINGS"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:RINGS"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P10.03",
+          "que": "Cargado de pozos",
+          "entradas": "pozos",
+          "salidas": "pozos cargados",
+          "mineplan": "comandos charge-blastholes, uncharge-blastholes y modify-blast-hole-charge",
+          "funciones": [
+            "charge-blastholes",
+            "uncharge-blastholes",
+            "modify-blast-hole-charge"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:charge-blastholes",
+            "comando:modify-blast-hole-charge",
+            "comando:uncharge-blastholes"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P10.04",
+          "que": "Compósitos de diseño y evaluación en un disparo",
+          "entradas": "disparo y pozos",
+          "salidas": "evaluación por disparo",
+          "mineplan": "proceso COMPEV",
+          "funciones": [
+            "COMPEV"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:COMPEV"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P10.05",
+          "que": "Zona de exclusión, vibración y fragmentación",
+          "entradas": "disparo",
+          "salidas": "estimaciones",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "ninguna función del mapa menciona vibración ni fragmentación",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P10.06",
+          "que": "Amarre y secuencia de salida, y exportar a equipos de perforación",
+          "entradas": "mallas",
+          "salidas": "secuencia y archivos",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "ninguna función del mapa menciona amarre ni tiempos de retardo ni exportación a equipos",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "planeado": 2,
+        "definido": 2,
+        "fuera": 2
+      }
+    },
+    {
+      "id": "P11",
+      "carril": "operacion",
+      "titulo": "Carguío, acarreo y flota",
+      "corto": "Acarreo",
+      "resumen": "Ninguna función del mapa (1 772) ni tema de la ayuda trata acarreo, flota o tiempos de ciclo.",
+      "entradas": [
+        "Fases",
+        "Botaderos"
+      ],
+      "salidas": [
+        "Rutas y flota"
+      ],
+      "depende": [
+        "P07",
+        "P09"
+      ],
+      "subtareas": [
+        {
+          "id": "P11.01",
+          "que": "Red de acarreo, rutas y perfiles",
+          "entradas": "fuentes y destinos",
+          "salidas": "rutas",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "ninguna función del mapa menciona acarreo",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P11.02",
+          "que": "Camión de referencia, tiempos de ciclo y flota",
+          "entradas": "catálogo de equipos",
+          "salidas": "flota por período",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "ninguna función del mapa menciona ciclo, flota ni camión de referencia (solo DAILY y ENDMON usan boletas de camión)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "fuera": 2
+      }
+    },
+    {
+      "id": "P12",
+      "carril": "operacion",
+      "titulo": "Plan de producción (largo, mediano y corto plazo)",
+      "corto": "Plan",
+      "resumen": "Secuenciamiento con los comandos de licencia SCH y los procesos PRODSH, COMRES y FORECA.",
+      "entradas": [
+        "Reservas",
+        "Restricciones y calendario"
+      ],
+      "salidas": [
+        "Programa por período"
+      ],
+      "depende": [
+        "P08"
+      ],
+      "subtareas": [
+        {
+          "id": "P12.01",
+          "que": "Calendario y períodos",
+          "entradas": "calendario",
+          "salidas": "períodos",
+          "mineplan": "proceso CALEND; comandos set-calendar y change-period",
+          "funciones": [
+            "CALEND",
+            "set-calendar",
+            "change-period"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:change-period",
+            "comando:set-calendar",
+            "proceso:CALEND"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P12.02",
+          "que": "Caras y zonas de minado",
+          "entradas": "modelo y avance",
+          "salidas": "caras activas",
+          "mineplan": "comandos mine-face, select-block-zone y select-mining-blocks",
+          "funciones": [
+            "mine-face",
+            "select-block-zone",
+            "select-mining-blocks"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:mine-face",
+            "comando:select-block-zone",
+            "comando:select-mining-blocks"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P12.03",
+          "que": "Mapeo de materiales y destinos",
+          "entradas": "modelo",
+          "salidas": "categorías y destinos",
+          "mineplan": "comandos set-ore-categories, set-default-catg-dest y classify-categories",
+          "funciones": [
+            "set-ore-categories",
+            "set-default-catg-dest",
+            "classify-categories"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:classify-categories",
+            "comando:set-default-catg-dest",
+            "comando:set-ore-categories"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P12.04",
+          "que": "Precedencias",
+          "entradas": "caras y bloques",
+          "salidas": "dependencias",
+          "mineplan": "comandos add-dependency-string, delete-dependency-string, show-dependencies y use-dependency-switch",
+          "funciones": [
+            "add-dependency-string",
+            "delete-dependency-string",
+            "show-dependencies",
+            "use-dependency-switch"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:add-dependency-string",
+            "comando:delete-dependency-string",
+            "comando:show-dependencies",
+            "comando:use-dependency-switch"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 4 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P12.05",
+          "que": "Restricciones y objetivo de tonelaje por período",
+          "entradas": "metas por período",
+          "salidas": "programa que cumple metas",
+          "mineplan": "comandos scheduling-control, sched-field-treatment y mine-tonnes-target (proyecta una cara hasta el tonelaje objetivo)",
+          "funciones": [
+            "scheduling-control",
+            "sched-field-treatment",
+            "mine-tonnes-target"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:mine-tonnes-target",
+            "comando:sched-field-treatment",
+            "comando:scheduling-control"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P12.06",
+          "que": "Programa interactivo y comparar casos",
+          "entradas": "reserva y restricciones",
+          "salidas": "programa y casos",
+          "mineplan": "procesos PRODSH (programa de producción interactivo) y MINPER; comandos multiple-mine, undo-mining, unschedule-period, delete-schedule y end-schedule-session",
+          "funciones": [
+            "PRODSH",
+            "MINPER",
+            "multiple-mine",
+            "undo-mining",
+            "unschedule-period",
+            "delete-schedule",
+            "end-schedule-session"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "comando:delete-schedule",
+            "comando:end-schedule-session",
+            "comando:multiple-mine",
+            "comando:undo-mining",
+            "comando:unschedule-period",
+            "proceso:MINPER",
+            "proceso:PRODSH"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 7 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P12.07",
+          "que": "Producción por período y pronóstico mensual",
+          "entradas": "programa",
+          "salidas": "resúmenes por período",
+          "mineplan": "procesos COMRES (resume RESULTS para el programa) y FORECA (pronóstico mensual)",
+          "funciones": [
+            "COMRES",
+            "FORECA"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:COMRES",
+            "proceso:FORECA"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P12.08",
+          "que": "Programa de corto plazo por actividades",
+          "entradas": "plan mensual",
+          "salidas": "actividades",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "ninguna fila del mapa (1 772 funciones) ni tema de la ayuda cubre esto.",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "planeado": 6,
+        "definido": 1,
+        "falta": 1
+      }
+    },
+    {
+      "id": "P13",
+      "carril": "operacion",
+      "titulo": "Operación diaria, control de leyes y reconciliación",
+      "corto": "Operación",
+      "resumen": "Actualizar la topografía, cubicar lo minado y reconciliar con boletas de camión.",
+      "entradas": [
+        "Levantamientos",
+        "Plan"
+      ],
+      "salidas": [
+        "Volumen minado y reconciliación"
+      ],
+      "depende": [
+        "P10",
+        "P12"
+      ],
+      "subtareas": [
+        {
+          "id": "P13.01",
+          "que": "Límites de disparo con pozos de voladura",
+          "entradas": "ensayes de pozos",
+          "salidas": "límites de disparo",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "ninguna fila del mapa (1 772 funciones) ni tema de la ayuda cubre esto.",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P13.02",
+          "que": "Actualizar la topografía con el levantamiento del mes",
+          "entradas": "levantamiento",
+          "salidas": "DTM actualizado",
+          "mineplan": "procesos SURVIG (editor gráfico de datos de levantamiento) y SURTRI",
+          "funciones": [
+            "SURVIG",
+            "SURTRI"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:SURTRI",
+            "proceso:SURVIG"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P13.03",
+          "que": "Volumen minado entre levantamientos",
+          "entradas": "dos DTM",
+          "salidas": "corte y relleno",
+          "mineplan": "procesos DTMCUT y WEDGEVOL",
+          "funciones": [
+            "DTMCUT",
+            "WEDGEVOL"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:DTMCUT",
+            "proceso:WEDGEVOL"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P13.04",
+          "que": "Reconciliación modelo, plan y real",
+          "entradas": "compósitos y boletas de camión",
+          "salidas": "informes de reconciliación",
+          "mineplan": "procesos DAILY (cálculos diarios con boletas de camión), ENDMON (concilia la producción) y OPREPS (reportes de estadísticas del pit)",
+          "funciones": [
+            "DAILY",
+            "ENDMON",
+            "OPREPS"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:DAILY",
+            "proceso:ENDMON",
+            "proceso:OPREPS"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "falta": 1,
+        "definido": 3
+      }
+    },
+    {
+      "id": "P14",
+      "carril": "negocio",
+      "titulo": "Costos y evaluación económica",
+      "corto": "Economía",
+      "resumen": "Ninguna función del mapa calcula flujo de caja, VAN o TIR; solo las tablas de corte.",
+      "entradas": [
+        "Plan",
+        "Valor"
+      ],
+      "salidas": [
+        "Evaluación"
+      ],
+      "depende": [
+        "P12",
+        "P05"
+      ],
+      "subtareas": [
+        {
+          "id": "P14.01",
+          "que": "Dotación de personal",
+          "entradas": "—",
+          "salidas": "—",
+          "mineplan": "— (fuera de Datamine)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "no es función del programa",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P14.02",
+          "que": "OPEX de mina por tonelada",
+          "entradas": "—",
+          "salidas": "—",
+          "mineplan": "— (fuera de Datamine)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "no es función del programa",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P14.03",
+          "que": "CAPEX por área",
+          "entradas": "—",
+          "salidas": "—",
+          "mineplan": "— (fuera de Datamine)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "no es función del programa",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P14.04",
+          "que": "Flujo de caja, VAN y TIR",
+          "entradas": "plan y costos",
+          "salidas": "indicadores",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "ninguna función del mapa menciona flujo de caja ni VAN",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P14.05",
+          "que": "Sensibilidad de corte y valor",
+          "entradas": "modelo",
+          "salidas": "tablas por corte",
+          "mineplan": "procesos TONGRAD y TABRES",
+          "funciones": [
+            "TONGRAD",
+            "TABRES"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:TABRES",
+            "proceso:TONGRAD"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P14.06",
+          "que": "Simulación de Monte Carlo del proyecto",
+          "entradas": "—",
+          "salidas": "—",
+          "mineplan": "— (MONACO solo genera números aleatorios)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "MONACO genera números aleatorios; no evalúa el proyecto",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "fuera": 5,
+        "definido": 1
+      }
+    },
+    {
+      "id": "P15",
+      "carril": "negocio",
+      "titulo": "Cierre de mina",
+      "corto": "Cierre",
+      "resumen": "Superficie final por corte y relleno; el resto de cierre no está en el mapa.",
+      "entradas": [
+        "Plan",
+        "Botaderos"
+      ],
+      "salidas": [
+        "Superficie final"
+      ],
+      "depende": [
+        "P09",
+        "P12"
+      ],
+      "subtareas": [
+        {
+          "id": "P15.01",
+          "que": "Superficie final post-minería",
+          "entradas": "DTM original y DTM final",
+          "salidas": "volúmenes de corte y relleno",
+          "mineplan": "proceso DTMCUT",
+          "funciones": [
+            "DTMCUT"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "proceso:DTMCUT"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 1 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P15.02",
+          "que": "Perfilado de taludes de botadero a ángulo de cierre",
+          "entradas": "botadero",
+          "salidas": "superficie de cierre",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "ninguna función del mapa menciona botadero",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P15.03",
+          "que": "Cobertura y huella final para el plan de cierre",
+          "entradas": "superficie final",
+          "salidas": "huella",
+          "mineplan": "—",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "falta",
+          "origen_estado": "ninguna fila del mapa (1 772 funciones) ni tema de la ayuda cubre esto.",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P15.04",
+          "que": "Costo de cierre y garantías",
+          "entradas": "—",
+          "salidas": "—",
+          "mineplan": "— (fuera de Datamine)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "no es función del programa",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "definido": 1,
+        "fuera": 2,
+        "falta": 1
+      }
+    },
+    {
+      "id": "P16",
+      "carril": "negocio",
+      "titulo": "Figuras, tablas y entrega",
+      "corto": "Entrega",
+      "resumen": "Plots, tablas y exportación a Surpac, MinePlan y Scooplab; macros para repetir el procedimiento.",
+      "entradas": [
+        "Resultados de todas las etapas"
+      ],
+      "salidas": [
+        "Figuras, tablas, strings y wireframes exportados"
+      ],
+      "depende": [
+        "P14",
+        "P15"
+      ],
+      "subtareas": [
+        {
+          "id": "P16.01",
+          "que": "Capturas 3D, plantas y secciones",
+          "entradas": "vistas",
+          "salidas": "plots",
+          "mineplan": "comandos create-plot-view, view-to-plot y save-view; procesos PLOTCN y PLTLAY",
+          "funciones": [
+            "create-plot-view",
+            "view-to-plot",
+            "save-view",
+            "PLOTCN",
+            "PLTLAY"
+          ],
+          "flujo": [
+            "G04"
+          ],
+          "funciones_ids": [
+            "comando:create-plot-view",
+            "comando:save-view",
+            "comando:view-to-plot",
+            "proceso:PLOTCN",
+            "proceso:PLTLAY"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 5 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P16.02",
+          "que": "Tablas a CSV y lectura de reportes",
+          "entradas": "tablas .dm",
+          "salidas": "texto o CSV",
+          "mineplan": "proceso REPORT; driver TEXT por IDmDSDIE3.ExportFile",
+          "funciones": [
+            "REPORT",
+            "TEXT",
+            "IDmDSDIE3.ExportFile"
+          ],
+          "flujo": [],
+          "funciones_ids": [
+            "com:IDmDSDIE3.ExportFile",
+            "com:IDmDSDIE3.ExportFile[put]",
+            "driver:TEXT",
+            "proceso:REPORT"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 4 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P16.03",
+          "que": "Exportar labores y superficies a Surpac",
+          "entradas": "strings y wireframes",
+          "salidas": "archivos .str y .dtm de Surpac",
+          "mineplan": "driver SURPAC por IDmDSDIE3.ExportFile; procesos SUPEST y SUPES2 (perímetros a strings de Surpac)",
+          "funciones": [
+            "SURPAC",
+            "IDmDSDIE3.ExportFile",
+            "SUPEST",
+            "SUPES2"
+          ],
+          "flujo": [
+            "G01"
+          ],
+          "funciones_ids": [
+            "com:IDmDSDIE3.ExportFile",
+            "com:IDmDSDIE3.ExportFile[put]",
+            "driver:SURPAC",
+            "proceso:SUPES2",
+            "proceso:SUPEST"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 5 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P16.04",
+          "que": "Exportar la red de labores a Scooplab",
+          "entradas": "strings de ejes de labores",
+          "salidas": "red.json de Scooplab",
+          "mineplan": "COM DmFile: IDmTable (GetRowCount, GetColumnAsDouble) y conversión a JSON fuera de Studio RM",
+          "funciones": [
+            "IDmTable.GetRowCount",
+            "IDmTable.GetColumnAsDouble"
+          ],
+          "flujo": [
+            "G02"
+          ],
+          "funciones_ids": [
+            "archivo:IDmTable.GetColumnAsDouble",
+            "archivo:IDmTable.GetRowCount"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 2 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P16.05",
+          "que": "Exportar a MinePlan",
+          "entradas": "modelo o strings",
+          "salidas": "archivos de MineSight",
+          "mineplan": "driver MineSight por IDmDSDIE3.ExportFile",
+          "funciones": [
+            "MineSight",
+            "IDmDSDIE3.ExportFile"
+          ],
+          "flujo": [
+            "G03"
+          ],
+          "funciones_ids": [
+            "com:IDmDSDIE3.ExportFile",
+            "com:IDmDSDIE3.ExportFile[put]",
+            "driver:MineSight"
+          ],
+          "estado": "planeado",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: planeado)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P16.06",
+          "que": "Procedimiento reproducible por macro",
+          "entradas": "pasos repetibles",
+          "salidas": "macro .mac",
+          "mineplan": "procesos XRUN y NOXRUN; COM oDmApp.ActiveProject.RunMacroFile",
+          "funciones": [
+            "XRUN",
+            "NOXRUN",
+            "oDmApp.ActiveProject.RunMacroFile"
+          ],
+          "flujo": [
+            "G05"
+          ],
+          "funciones_ids": [
+            "com:script:oDmApp.ActiveProject.RunMacroFile",
+            "proceso:NOXRUN",
+            "proceso:XRUN"
+          ],
+          "estado": "definido",
+          "origen_estado": "mapa de funciones (la menos avanzada de 3 filas: definido)",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        },
+        {
+          "id": "P16.07",
+          "que": "Capítulos y PDF unificado",
+          "entradas": "—",
+          "salidas": "—",
+          "mineplan": "— (fuera de Datamine)",
+          "funciones": [],
+          "flujo": [],
+          "funciones_ids": [],
+          "estado": "fuera",
+          "origen_estado": "no es función del programa",
+          "tools": [],
+          "pruebas": [],
+          "capturas": []
+        }
+      ],
+      "cuenta": {
+        "planeado": 4,
+        "definido": 2,
+        "fuera": 1
+      }
+    }
+  ]
+}

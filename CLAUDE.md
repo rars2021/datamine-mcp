@@ -20,7 +20,8 @@ Principio (el mismo del Mineplan MCP): decompilar para descubrir, no para reimpl
 | `_inventario\` | Generado por `scripts\f0..f3`: `binarios.csv`, `nativo_exports.csv` (232 k filas), `com_api.json`, `comandos.json` (323 procesos con firma), `ayuda_temas.csv`. **Grep, no leer enteros.** |
 | `_decomp\` → `C:\Datos\datamine-mcp\decomp` | Salidas de Ghidra/ILSpy/REA. No distribuir. |
 | `KB_Datamine\_ayuda_decompilada\` → `C:\Datos\datamine-mcp\ayuda` | 42 CHM decompilados (5 378 temas). `StudioRM\Process_Help_XML` (procesos), `Command_Help` (comandos 3D), `Macro_Command_Help`, `MSO`, `Decline_Optimizer`. |
-| `_salidas\` → `C:\Datos\datamine-mcp\salidas` | Corridas, tablero (`mapa\mapa_funciones.html`), loop. |
+| `_salidas\` → `C:\Datos\datamine-mcp\salidas` | `corridas\` (pruebas), `mapa\index.html` y `mapa\_artifact\index.html` (mapa del MCP), `loop\`, `eval\`. |
+| `mapa\` | Mapa del MCP en el esquema neutro `mapa-mcp/1` (el del Mapa MinePlan MCP): `generar.py`, `correr_pruebas.py`, `adaptar_plantilla.py` (plantilla neutra + tema Datamine) y `plantilla.html` (generada, no editar). |
 | `datamine-mcp\server\` | Servidor (aún no existe) y `recetas\`. |
 | `scripts\` | `f0_binarios`, `f1_com_api`, `f2_comandos`, `f3_ayuda` (inventario, idempotentes) · `loop_desarrollo.ps1`. |
 | `tools\` | `generar_mapa.py` (fusiona inventario con el mapa; nunca baja estados), `generar_tablero.py`, `pendientes.py`, `marcar.py`. |
@@ -68,7 +69,9 @@ La sesión principal (Opus) planifica y delega; no lee binarios ni archivos gran
 ## Cómo trabajar
 
 - Cada sesión: ≤ 3 tareas de `FLUJO.md` o un grupo del mapa. Hecho = prueba pasa (o ficha con fuente) + `funciones.json`, `FLUJO.md` y `ESTADO.md` al día.
-- Cambiar filas del mapa solo con `tools\marcar.py` (nunca a mano, nunca bajar estados) y después `tools\generar_tablero.py`.
+- Cambiar filas del mapa solo con `tools\marcar.py` (nunca a mano, nunca bajar estados) y después `tools\generar_tablero.py` (atajo de `mapa\generar.py`).
+- Pruebas: `datamine-mcp\tests\test_*.py` imprimen `OK texto` / `FALLA texto` y salen con 1 si algo falla; `live_*.py` abren Studio RM y solo corren con pedido del usuario. Se corren con `mapa\correr_pruebas.py` (deja la corrida en `_salidas\corridas\`, que el mapa muestra). Comprobaciones sin script (inventarios, revisiones a mano) van a `datamine-mcp\tests\registro_pruebas.json`; casos del usuario a `casos_usuario.json`.
+- Siempre en verde: `test_catalogo.py` (coherencia del mapa, nada bajó respecto del último commit) y `test_inventario.py` (el inventario coincide con la instalación).
 - `ESTADO.md` se sobrescribe (≤ 2 KB). Este archivo ≤ 8 KB.
 - Bash: scripts de Python siempre a archivo (`python -` con heredoc se cuelga).
 - Informes para el usuario: PDF A4 sobrio (ReportLab, Helvetica, azul marino). Respuestas en español y concisas.
