@@ -1,0 +1,74 @@
+# Datamine MCP
+
+Servidor MCP para que un LLM opere **Datamine Studio RM 1.3.36 (64-bit)** (`C:\Program Files\Datamine\StudioRM`): procesos, comandos 3D, tablas `.dm`, macros y drivers de formato.
+Principio (el mismo del Mineplan MCP): decompilar para descubrir, no para reimplementar. Cada número sale de Datamine y se valida contra otro cálculo de Datamine.
+
+## Dónde mirar (en este orden)
+
+| Archivo | Qué es |
+|---|---|
+| `ESTADO.md` | Avance, próximas 3 tareas, fallas abiertas. **Leer primero.** |
+| `FLUJO.md` | Tareas del flujo (sondajes → modelo → diseño subterráneo → integración) con proceso, tool y estado. |
+| `datamine-mcp\server\recetas\funciones.json` | **Mapa de funciones** (trazabilidad). No leer entero: `tools\pendientes.py` o grep. |
+| `KB_Datamine\HECHOS.md` | Hechos técnicos confirmados (con fuente). `KB_Datamine\00_INDICE.md` para notas largas. |
+| `docs\VISION.md` | Arquitectura del MCP y cómo crece hacia datos reales. |
+
+## Carpetas
+
+| Ruta | Contenido |
+|---|---|
+| `_inventario\` | Generado por `scripts\f0..f3`: `binarios.csv`, `nativo_exports.csv` (232 k filas), `com_api.json`, `comandos.json` (323 procesos con firma), `ayuda_temas.csv`. **Grep, no leer enteros.** |
+| `_decomp\` → `C:\Datos\datamine-mcp\decomp` | Salidas de Ghidra/ILSpy/REA. No distribuir. |
+| `KB_Datamine\_ayuda_decompilada\` → `C:\Datos\datamine-mcp\ayuda` | 42 CHM decompilados (5 378 temas). `StudioRM\Process_Help_XML` (procesos), `Command_Help` (comandos 3D), `Macro_Command_Help`, `MSO`, `Decline_Optimizer`. |
+| `_salidas\` → `C:\Datos\datamine-mcp\salidas` | Corridas, tablero (`mapa\mapa_funciones.html`), loop. |
+| `datamine-mcp\server\` | Servidor (aún no existe) y `recetas\`. |
+| `scripts\` | `f0_binarios`, `f1_com_api`, `f2_comandos`, `f3_ayuda` (inventario, idempotentes) · `loop_desarrollo.ps1`. |
+| `tools\` | `generar_mapa.py` (fusiona inventario con el mapa; nunca baja estados), `generar_tablero.py`, `pendientes.py`, `marcar.py`. |
+
+Proyecto Ghidra existente: `C:\Datos\datamine-ghidra\DataDataMine.gpr` (tiene `StudioRM.exe`). Ghidra 12.1.4 y JDK 21 en `C:\Datos\ghidra`. ILSpy en `C:\Datos\ghidra\tools\ILSpy`.
+
+## Canales (cómo se llega a cada función)
+
+| Canal | Vía | Necesita Studio RM abierto |
+|---|---|---|
+| `archivo` | COM `DmFile.DmTable` / `DmSchema` (lee y escribe `.dm`) | No |
+| `proceso` | `ParseCommand("ESTIMA &IN=.. *X=.. @P=..")` (& archivos, * campos, @ parámetros) | Sí |
+| `comando` | `ParseCommand("create-shells Param=..; ..")` — comandos 3D; muchos piden clics | Sí |
+| `macro` | `.mac` por `XRUN`/`NOXRUN` | Sí |
+| `com` | `Datamine.StudioRM.Application` (DmApplication, DmProject, DmCommands…) | Sí |
+| `modulo` | MSO (`stopeopt.exe`), Decline Optimizer, Reshaper, UC | Sí / exe |
+| `driver` | Data Source Drivers (Surpac, MineSight, Vulcan, CAD, STL, GDAL…) | Según driver |
+| `nativo`, `net` | Exports de DLL / ensamblados .NET: solo para descubrir | — |
+
+Estados del mapa: **registrado** (tool + prueba automática) · **validado** (probado a mano contra Datamine) · **definido** (vía y firma conocidas) · **planeado** (existe, vía por descubrir) · **descartado** (razón técnica comprobada).
+
+## Reglas
+
+- **Todo vía Datamine.** Un cálculo propio solo vale como comprobación dentro de una prueba.
+- Solo lectura sobre proyectos y tablas por defecto; escribir en copias bajo `_salidas\`.
+- No abrir Studio RM ni mandarle comandos sin que el usuario lo pida en el momento. Una instancia por sesión, reutilizada.
+- Comando o método COM nuevo: probarlo aislado primero (un mal `ParseCommand` puede dejar Studio RM esperando un clic).
+- Ejecutables de Datamine que abran ventana: nunca desde bash; lanzar oculto.
+- No compilar DLL ni usar `Add-Type` con C# (antivirus administrado). No cargar DLL de Datamine en procesos de Datamine.
+- Código decompilado, ayudas y binarios: uso interno, no se suben a GitHub.
+- Nada inventado: cada hecho con su fuente (archivo de ayuda, XML del proceso, RVA o prueba).
+
+## Agentes y loop
+
+| Agente (`.claude\agents\`) | Modelo | Tarea | Rol |
+|---|---|---|---|
+| `datamine-consulta` | Haiku, bajo | corta | Responde una duda puntual con grep en `_inventario` y la ayuda. Solo lectura |
+| `datamine-verificador` | Haiku, bajo | corta | Corre pruebas, devuelve pasa/falla. No edita |
+| `datamine-investigador` | Fable | larga | Cómo lo hace Datamine: ayuda, `_decomp`, REA/Ghidra/ILSpy. Solo lectura; devuelve ficha |
+| `datamine-desglosador` | Sonnet | larga | Recorre un grupo `planeado` del mapa y lo desglosa/define con `tools\marcar.py` |
+| `datamine-ejecutor` | Sonnet | media | Implementa una especificación cerrada con su prueba |
+
+La sesión principal (Opus) planifica y delega; no lee binarios ni archivos grandes. Loop sin usuario: `scripts\loop_desarrollo.ps1` (`-Prompt docs\loop\ciclo_mapa.md`; rama `loop/<fecha>`, sin push, sin Studio RM; se corta creando `_salidas\loop\STOP`).
+
+## Cómo trabajar
+
+- Cada sesión: ≤ 3 tareas de `FLUJO.md` o un grupo del mapa. Hecho = prueba pasa (o ficha con fuente) + `funciones.json`, `FLUJO.md` y `ESTADO.md` al día.
+- Cambiar filas del mapa solo con `tools\marcar.py` (nunca a mano, nunca bajar estados) y después `tools\generar_tablero.py`.
+- `ESTADO.md` se sobrescribe (≤ 2 KB). Este archivo ≤ 8 KB.
+- Bash: scripts de Python siempre a archivo (`python -` con heredoc se cuelga).
+- Informes para el usuario: PDF A4 sobrio (ReportLab, Helvetica, azul marino). Respuestas en español y concisas.

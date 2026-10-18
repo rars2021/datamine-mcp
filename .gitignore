@@ -1,0 +1,17 @@
+# Entorno
+.venv/
+
+# Datos y salidas fuera del repo (junctions a C:\Datos\datamine-mcp)
+_decomp
+_decomp/
+_salidas
+_salidas/
+KB_Datamine/_ayuda_decompilada
+KB_Datamine/_ayuda_decompilada/
+
+# Inventario derivado de binarios de Datamine: uso interno, se regenera con scripts\f0..f3
+_inventario/
+
+# Basura
+__pycache__/
+*.pyc

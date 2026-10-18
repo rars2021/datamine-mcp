@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "rea": {
+      "command": "node",
+      "args": ["C:\\Users\\AndreRamirez\\AppData\\Roaming\\npm\\node_modules\\rea-agents\\scripts\\rea.mjs", "--mcp"],
+      "env": {
+        "GHIDRA_INSTALL_DIR": "C:\\Datos\\ghidra\\ghidra_12.1.4_PUBLIC",
+        "JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot"
+      }
+    },
+    "ghidra": {
+      "command": "C:\\Users\\AndreRamirez\\.local\\bin\\bridge-mcp-ghidra.exe",
+      "args": ["--transport", "stdio"],
+      "env": { "GHIDRA_MCP_URL": "http://127.0.0.1:8089" }
+    }
+  }
+}
