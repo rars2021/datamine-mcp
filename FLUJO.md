@@ -26,16 +26,16 @@ Bloques A–E: geología y recursos (para cuando haya datos reales). F–G: el c
 
 | Tarea | Qué | Vía Datamine | Canal | Tools | Estado |
 |---|---|---|---|---|---|
-| C01 | Strings de interpretación de veta por sección | `new-string`, `write-all-strings` | comando | | falta |
-| C02 | Wireframe de veta por enlace de strings | `link-strings`, `link-selected-strings` | comando | | falta |
-| C03 | Verificar y cubicar el wireframe | `wireframe-verify`, `wireframe-volume`, `TRIVOL` | comando / proceso | | falta |
+| C01 | Strings de interpretación de veta por sección | `new-string` (clics 3D), `write-all-strings` (diálogo) | comando | | falta |
+| C02 | Wireframe de veta por enlace de strings | `link-strings` (clics 3D); afines `LINK3D`, `LINKPE`; conmutadores `link-*-switch` definidos | comando | | falta |
+| C03 | Verificar y cubicar el wireframe | `wireframe-verify`, `wireframe-volume` (diálogo); `TRIVOL` | comando / proceso | | falta |
 
 ## D · Modelo de bloques y estimación
 
 | Tarea | Qué | Vía Datamine | Canal | Tools | Estado |
 |---|---|---|---|---|---|
 | D01 | Prototipo del modelo | `PROTOM` | proceso | | falta |
-| D02 | Rellenar wireframes con celdas | `TRIFIL`, `model-from-multiple-wireframes` | proceso / comando | | falta |
+| D02 | Rellenar wireframes con celdas | `TRIFIL`, `WIREFILL`; `model-from-multiple-wireframes` (diálogo) | proceso / comando | | falta |
 | D03 | Variograma experimental y ajuste | `VGRAM`, `VARFIT` | proceso | | falta |
 | D04 | Estimación (IDW, kriging) | `ESTIMA` | proceso | | falta |
 | D05 | Validación cruzada y swath plots | `XVALID`, `SWATHPLT` | proceso | | falta |
@@ -46,19 +46,19 @@ Bloques A–E: geología y recursos (para cuando haya datos reales). F–G: el c
 | Tarea | Qué | Vía Datamine | Canal | Tools | Estado |
 |---|---|---|---|---|---|
 | E01 | Ley-tonelaje del modelo | `GRTON`, `TONGRAD` | proceso | | falta |
-| E02 | Evaluar wireframes contra el modelo | `TABRES`, `evaluate-wireframe` | proceso / comando | | falta |
+| E02 | Evaluar wireframes contra el modelo | `TABRES`; `evaluate-wireframe` (diálogo), afín `TRIVAL` | proceso / comando | | falta |
 | E03 | Dilución | `DILUTE`, `DILUTMOD` | proceso | | falta |
 
 ## F · Diseño subterráneo (caso Mina Socorro, Uchucchacua)
 
 | Tarea | Qué | Vía Datamine | Canal | Tools | Estado |
 |---|---|---|---|---|---|
-| F01 | Eje de galería o rampa con pendiente dada | `create-ramp-string`, `adjust-to-gradient`, `set-design-parameter` | comando | | falta |
-| F02 | Sólido de la labor desde eje y sección | `extrude-strings`, `link-complete-drive`, `outline-drive-in-segments` | comando | | falta |
+| F01 | Eje de galería o rampa con pendiente dada | `create-ramp-string`, `adjust-to-gradient` (clics 3D); `set-design-parameter("<p>")` definido | comando | | falta |
+| F02 | Sólido de la labor desde eje y sección | `extrude-strings`, `link-complete-drive`, `outline-drive-in-segments` (diálogo) | comando | | falta |
 | F03 | Chimeneas y ore pass | vía por definir (string vertical + sólido) | comando | | falta |
 | F04 | Tajeos con Mineable Shape Optimizer | MSO (`Bin\stopeopt.exe`) | modulo | | falta |
 | F05 | Rampa óptima entre accesos | Decline Optimizer | modulo | | falta |
-| F06 | Tonelaje y ley de las labores contra el modelo | `drive-evaluation-switch`, `evaluate-wireframe`, `TABRES` | comando / proceso | | falta |
+| F06 | Tonelaje y ley de las labores contra el modelo | `drive-evaluation-switch` definido; `evaluate-wireframe` (diálogo); `TABRES` | comando / proceso | | falta |
 
 ## G · Integración y entrega
 

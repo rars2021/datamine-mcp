@@ -113,7 +113,7 @@ def main():
         vistos.add(f["id"])
         v = viejo.get(f["id"])
         if v:
-            for k in ("tools", "pruebas", "nota", "via"):
+            for k in ("tools", "pruebas", "nota", "via", "desc", "origen"):  # lo que agregó un desglose no se pierde
                 if v.get(k):
                     f[k] = v[k]
             if ORDEN.get(v.get("estado"), 0) >= ORDEN[f["estado"]] or v.get("estado") == "descartado":

@@ -3939,13 +3939,13 @@
   "id": "comando:adjust-to-gradient",
   "canal": "comando",
   "nombre": "adjust-to-gradient",
-  "desc": "",
+  "desc": "Ajusta las elevaciones de una string a una pendiente dada desde un punto de referencia.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\adjust-to-gradient.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Pide seleccionar la string/punto de referencia y luego pendiente(s) por prompt; sin Param= documentado. Atajo atg, solo línea de comandos. Falta: cómo pasar punto y pendiente sin clic."
  },
  {
   "id": "comando:assign-cross-section",
@@ -4587,13 +4587,13 @@
   "id": "comando:create-ramp-string",
   "canal": "comando",
   "nombre": "create-ramp-string",
-  "desc": "",
+  "desc": "Dibuja una string de rampa desde un punto inicial, azimut, pendiente, radio y otros parámetros.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\create-ramp-string.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Requiere clic del punto inicial en Design/3D, luego diálogo Azimuth y otros diálogos. Atajo crs. Sin Param= documentado."
  },
  {
   "id": "comando:create-shells",
@@ -4911,13 +4911,13 @@
   "id": "comando:drive-evaluation-switch",
   "canal": "comando",
   "nombre": "drive-evaluation-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Conmuta la evaluación de galerías: si ON, link-complete-drive/link-drive-ends generan un wireframe evaluado contra el modelo de bloques cargado (estadísticas siempre a archivo).",
+  "estado": "definido",
+  "via": "ParseCommand('drive-evaluation-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\drive-evaluation-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); atajo tde; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:dtm-create",
@@ -5307,97 +5307,97 @@
   "id": "comando:evaluate-1-string",
   "canal": "comando",
   "nombre": "evaluate-1-string",
-  "desc": "",
+  "desc": "Evalúa una string proyectada perpendicular al plano de vista contra modelo de bloques o sondajes.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\evaluate-1-string.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Si no hay string actual pide seleccionarla (clic); pide archivo de mining blocks y BLOCKID. Depende de evsource-blockmodel-switch / evsource-drillhole-switch. Atajo ev1. Proceso afín: TRIVAL (no verificado)."
  },
  {
   "id": "comando:evaluate-2-strings",
   "canal": "comando",
   "nombre": "evaluate-2-strings",
-  "desc": "",
+  "desc": "Evalúa dos strings (diferentes) enlazadas en un wireframe interno contra modelo o sondajes.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\evaluate-2-strings.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Selección de las dos strings; pide mining blocks file y BLOCKID. Atajo ev2. Afín: TRIVAL."
  },
  {
   "id": "comando:evaluate-all-strings-plane",
   "canal": "comando",
   "nombre": "evaluate-all-strings-plane",
-  "desc": "",
+  "desc": "Evalúa todas las strings visibles proyectando a un plano calculado de los vértices de la string seleccionada (solo Design).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\evaluate-all-strings-plane.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Evaluation Settings; resultados a tabla Results."
  },
  {
   "id": "comando:evaluate-all-strings",
   "canal": "comando",
   "nombre": "evaluate-all-strings",
-  "desc": "",
+  "desc": "Evalúa todas las strings visibles proyectando perpendicular al plano de vista (solo ventana Design).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\evaluate-all-strings.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Evaluation Settings; resultados a tabla Results. Atajo eva."
  },
  {
   "id": "comando:evaluate-current-wireframe",
   "canal": "comando",
   "nombre": "evaluate-current-wireframe",
-  "desc": "",
+  "desc": "Evalúa el wireframe actual sobre/bajo el límite especificado.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\evaluate-current-wireframe.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Wireframe cargado y verificado; diálogos Block Identifier y guardar resultados (Yes/No); resultados en Output. Solo línea de comandos. Afín: TRIVAL/TRIVOL."
  },
  {
   "id": "comando:evaluate-display-legend-switch",
   "canal": "comando",
   "nombre": "evaluate-display-legend-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Conmuta si la evaluación categoriza con la leyenda del modelo de bloques actual o con la leyenda de evaluación de Project Settings.",
+  "estado": "definido",
+  "via": "ParseCommand('evaluate-display-legend-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\evaluate-display-legend-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); menú Report | Evaluate | Display Legend; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:evaluate-set-of-wireframes",
   "canal": "comando",
   "nombre": "evaluate-set-of-wireframes",
-  "desc": "",
+  "desc": "Evalúa un conjunto de wireframes separados por un campo Key.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\evaluate-set-of-wireframes.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogos: conjunto cerrado/abierto y atributo de wireframe. Afín: TRIVAL."
  },
  {
   "id": "comando:evaluate-wireframe",
   "canal": "comando",
   "nombre": "evaluate-wireframe",
-  "desc": "",
+  "desc": "Evalúa sobre/bajo un DTM o dentro de un wireframe cerrado (solo Design).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\evaluate-wireframe.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Evaluate Wireframe (selección, DTM/cerrado, sobre/bajo, filtro). Atajo evw. Afín de proceso: TRIVAL."
  },
  {
   "id": "comando:evaluation-control",
@@ -5463,13 +5463,13 @@
   "id": "comando:extrude-strings",
   "canal": "comando",
   "nombre": "extrude-strings",
-  "desc": "",
+  "desc": "Crea wireframe abierto/cerrado extruyendo strings (simples o múltiples).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\extrude-strings.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Requiere strings seleccionadas y diálogo Extrude Strings (proyección). Sin Param= documentado."
  },
  {
   "id": "comando:fast-string-evaluation-switch",
@@ -6075,265 +6075,265 @@
   "id": "comando:link-3dsolid-align-switch",
   "canal": "comando",
   "nombre": "link-3dsolid-align-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Conmuta la creación automática de líneas tag virtuales para link-multiple-strings.",
+  "estado": "definido",
+  "via": "ParseCommand('link-3dsolid-align-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\link-3dsolid-align-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); menú: diálogo Link Multiple Strings; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:link-3dsolid-collate-switch",
   "canal": "comando",
   "nombre": "link-3dsolid-collate-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Conmuta el agrupado de strings por la distancia 'Collate by Distance' (Wireframe Linking Settings).",
+  "estado": "definido",
+  "via": "ParseCommand('link-3dsolid-collate-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\link-3dsolid-collate-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); solo línea de comandos; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:link-3dsolid-interp-switch",
   "canal": "comando",
   "nombre": "link-3dsolid-interp-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Conmuta 'Uniform Interpolation' del método de enlace 3D Solid.",
+  "estado": "definido",
+  "via": "ParseCommand('link-3dsolid-interp-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\link-3dsolid-interp-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); sin atajo; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual). Requiere link-3dsolid-method-switch activo."
  },
  {
   "id": "comando:link-3dsolid-method-switch",
   "canal": "comando",
   "nombre": "link-3dsolid-method-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Activa/desactiva el método de enlace 3D Solid (alternativa a Wireframe Linking Settings).",
+  "estado": "definido",
+  "via": "ParseCommand('link-3dsolid-method-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\link-3dsolid-method-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); atajo l3dm; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:link-3dsolid-view-plane-switch",
   "canal": "comando",
   "nombre": "link-3dsolid-view-plane-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Conmuta el ordenamiento de strings por profundidad respecto al punto de vista para el enlace 3D Solid.",
+  "estado": "definido",
+  "via": "ParseCommand('link-3dsolid-view-plane-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\link-3dsolid-view-plane-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); solo línea de comandos; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:link-area-method-switch",
   "canal": "comando",
   "nombre": "link-area-method-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Criterio de enlace: mínima área de superficie de la triangulación.",
+  "estado": "definido",
+  "via": "ParseCommand('link-area-method-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\link-area-method-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); atajo tma; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:link-boundary-to-line",
   "canal": "comando",
   "nombre": "link-boundary-to-line",
-  "desc": "",
+  "desc": "Enlace wireframe entre un perímetro y una string respetando strings límite.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-boundary-to-line.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Clics por pares; objeto wireframe actual. Atajo lbl. Afín: LINK3D (no verificado)."
  },
  {
   "id": "comando:link-boundary",
   "canal": "comando",
   "nombre": "link-boundary",
-  "desc": "",
+  "desc": "Enlace wireframe entre dos perímetros respetando strings límite/puente (bifurcaciones).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-boundary.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Clics por pares (perímetro 1 y 2) en la barra de estado; requiere objeto wireframe actual. Atajo lbo. Proceso de descripción afín: LINK3D (equivalencia no verificada)."
  },
  {
   "id": "comando:link-complete-drive",
   "canal": "comando",
   "nombre": "link-complete-drive",
-  "desc": "",
+  "desc": "Crea el wireframe de una galería coaxial a una string de control, asignando secciones transversales.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-complete-drive.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Requiere select-cross-section previo y string de control; evalúa contra el modelo de bloques si está abierto; escribe archivo de evaluación de galería. Atajo ldr, solo línea de comandos. No documenta Param=."
  },
  {
   "id": "comando:link-crossover-switch",
   "canal": "comando",
   "nombre": "link-crossover-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Conmuta la verificación de cruces (crossover) al enlazar strings.",
+  "estado": "definido",
+  "via": "ParseCommand('link-crossover-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\link-crossover-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); atajo tlc; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:link-multiple-strings",
   "canal": "comando",
   "nombre": "link-multiple-strings",
-  "desc": "",
+  "desc": "Crea volúmenes wireframe enlazando perímetros en secuencia (3D Solid), incl. bifurcaciones con tags.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-multiple-strings.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Selección previa de perímetros y tags + objeto wireframe actual; diálogo Link Multiple Strings. Atajo lms. Afín: LINK3D/LINKPE (no verificado)."
  },
  {
   "id": "comando:link-outline-pair-attribute",
   "canal": "comando",
   "nombre": "link-outline-pair-attribute",
-  "desc": "",
+  "desc": "Enlaza en una sola acción varias strings con un atributo común para crear el wireframe.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-outline-pair-attribute.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Strings seleccionadas previamente + objeto wireframe actual; diálogo pide el nombre del atributo. Atajo l3o. Sin Param= documentado."
  },
  {
   "id": "comando:link-outline-pair",
   "canal": "comando",
   "nombre": "link-outline-pair",
-  "desc": "",
+  "desc": "Crea wireframe de una galería a partir de un par de strings techo/piso (end-link y enlace entre ellas).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-outline-pair.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); El usuario identifica las strings (clics); evalúa contra el modelo si está abierto. Atajo l2. Afín: LINKPE (no verificado)."
  },
  {
   "id": "comando:link-quad",
   "canal": "comando",
   "nombre": "link-quad",
-  "desc": "",
+  "desc": "Enlace wireframe por segmentos elegidos de dos strings, construido en etapas.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-quad.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Clics: primer/segundo punto de la primera string, segmento, etc.; Finish al terminar."
  },
  {
   "id": "comando:link-radii-method-switch",
   "canal": "comando",
   "nombre": "link-radii-method-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Criterio de enlace: triángulos equiangulares (mínimo radio del circuncírculo).",
+  "estado": "definido",
+  "via": "ParseCommand('link-radii-method-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\link-radii-method-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); atajo tea; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:link-selected-string-el-switch",
   "canal": "comando",
   "nombre": "link-selected-string-el-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Conmuta el end-link de las strings seleccionadas en enlace múltiple.",
+  "estado": "definido",
+  "via": "ParseCommand('link-selected-string-el-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\link-selected-string-el-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); menú Structure | Create | Link Multiple | End Link when Multiple Linking; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:link-selected-strings-attrib",
   "canal": "comando",
   "nombre": "link-selected-strings-attrib",
-  "desc": "",
+  "desc": "Enlaza strings seleccionadas ordenadas por un atributo numérico (grupos por diálogo).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-selected-strings-attrib.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Selección previa + diálogo (atributo, num. de strings por bloque). Atajo lma."
  },
  {
   "id": "comando:link-selected-strings-plane",
   "canal": "comando",
   "nombre": "link-selected-strings-plane",
-  "desc": "",
+  "desc": "Enlaza strings seleccionadas ordenadas por plano; Number of Strings per Block define el grupo.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-selected-strings-plane.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Requiere 2 o más strings seleccionadas + diálogo. Atajo lmpl. Depende de link-selected-string-el-switch."
  },
  {
   "id": "comando:link-selected-strings-point",
   "canal": "comando",
   "nombre": "link-selected-strings-point",
-  "desc": "",
+  "desc": "Enlaza strings por proximidad de sus centros.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-selected-strings-point.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Pide seleccionar una string de inicio (clic) y un diálogo con num. de strings por grupo. Atajo lmpp, solo línea de comandos."
  },
  {
   "id": "comando:link-shape-method-switch",
   "canal": "comando",
   "nombre": "link-shape-method-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Criterio de enlace: longitud proporcional de aristas entre las dos strings.",
+  "estado": "definido",
+  "via": "ParseCommand('link-shape-method-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\link-shape-method-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); atajo tpr; Conmutador sin diálogo ni clics (la ayuda indica que al ejecutarlo se invierte el estado actual)."
  },
  {
   "id": "comando:link-strings",
   "canal": "comando",
   "nombre": "link-strings",
-  "desc": "",
+  "desc": "Crea enlace wireframe entre dos perímetros o dos strings.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-strings.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Clics: punto en string 1 y en string 2, repetir; Cancel para terminar. Requiere wireframe actual. Atajo ls. Afín de proceso: LINK3D (equivalencia no verificada)."
  },
  {
   "id": "comando:link-to-line",
   "canal": "comando",
   "nombre": "link-to-line",
-  "desc": "",
+  "desc": "Enlace wireframe entre un perímetro y una string (permite cerrar en cuña).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\link-to-line.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Clics en ambas strings; objeto wireframe actual. Atajo ll."
  },
  {
   "id": "comando:linking-method-switch",
@@ -6459,13 +6459,13 @@
   "id": "comando:model-from-multiple-wireframes",
   "canal": "comando",
   "nombre": "model-from-multiple-wireframes",
-  "desc": "",
+  "desc": "Genera un modelo de bloques a partir de varios wireframes con perímetros de control opcionales.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\model-from-multiple-wireframes.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Volumetric Block Modelling; guarda archivo de control de parámetros. Atajo mfw. La ayuda enlaza los procesos TRIFIL y WIREFILL: usar WIREFILL por ParseCommand en lugar del diálogo; falta confirmar equivalencia parámetro a parámetro."
  },
  {
   "id": "comando:model-plane-change",
@@ -6735,25 +6735,25 @@
   "id": "comando:new-string-attribs-snap-switch",
   "canal": "comando",
   "nombre": "new-string-attribs-snap-switch",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Conmuta si una string nueva toma los atributos de la string más cercana (punto de snap) o los del Current Objects toolbar.",
+  "estado": "definido",
+  "via": "ParseCommand('new-string-attribs-snap-switch') (conmutador; sin parámetros)",
   "origen": "Command_Help\\new-string-attribs-snap-switch.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); conmutador, la ayuda indica que al ejecutarlo se alterna ON/OFF y la barra de estado muestra el estado; atajo asw"
  },
  {
   "id": "comando:new-string",
   "canal": "comando",
   "nombre": "new-string",
-  "desc": "",
+  "desc": "Digitaliza strings nuevas en la ventana 3D/Design.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\new-string.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: c (clics en 3D); Clics para cada punto; Cancel para terminar; el atributo actual define nueva string. Atajo ns."
  },
  {
   "id": "comando:new-triangle",
@@ -6987,13 +6987,13 @@
   "id": "comando:outline-drive-in-segments",
   "canal": "comando",
   "nombre": "outline-drive-in-segments",
-  "desc": "",
+  "desc": "Crea contornos (no wireframes) de galerías por segmentos con formas simples (círculo, arco, rectángulo).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\outline-drive-in-segments.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Panel Outline Drive cross-section (ancho, alto, radio de arco, num. de sección) si no hay archivo abierto. Similar a link-drive-in-segments. Sin Param=."
  },
  {
   "id": "comando:outline-inside-switch-off",
@@ -8259,13 +8259,13 @@
   "id": "comando:set-design-parameter",
   "canal": "comando",
   "nombre": "set-design-parameter",
-  "desc": "",
-  "estado": "planeado",
-  "via": "ParseCommand('<comando>') + respuestas",
+  "desc": "Fija un parámetro de diseño por nombre (p. ej. design-background-colour).",
+  "estado": "definido",
+  "via": "ParseCommand('set-design-parameter(\"<parametro>\")') [+ valor si lo pide]",
   "origen": "Command_Help\\set-design-parameter.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: a (sin clics); solo línea de comandos; La ayuda: 'useful command for scripting; specify the design parameter as a following argument', ej. set-design-parameter(\"design-background-colour\"). Interactivo pide nombre y luego valor; no documenta cómo pasar el valor en la misma línea."
  },
  {
   "id": "comando:set-dhevaluation",
@@ -9507,253 +9507,253 @@
   "id": "comando:wireframe-clean",
   "canal": "comando",
   "nombre": "wireframe-clean",
-  "desc": "",
+  "desc": "Abre el diálogo Clean Wireframe para corregir problemas detectados por wireframe-verify.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-clean.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo de opciones. Atajo wcl."
  },
  {
   "id": "comando:wireframe-create-from-points",
   "canal": "comando",
   "nombre": "wireframe-create-from-points",
-  "desc": "",
+  "desc": "Genera DTM o sólido a partir de una nube de puntos (.dm o texto).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-create-from-points.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Asistente de varias pantallas (entrada/salida, ruido, malla, DTM, vértices). Atajo cwp."
  },
  {
   "id": "comando:wireframe-decimate",
   "canal": "comando",
   "nombre": "wireframe-decimate",
-  "desc": "",
+  "desc": "Reduce vértices/caras de un wireframe según criterios.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-decimate.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Decimate Wireframe (método, objetivos, pesos, salida)."
  },
  {
   "id": "comando:wireframe-difference",
   "canal": "comando",
   "nombre": "wireframe-difference",
-  "desc": "",
+  "desc": "Resta del primer wireframe el volumen compartido con el segundo.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-difference.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Difference (dos objetos, Verify, output). Atajo wdi."
  },
  {
   "id": "comando:wireframe-dynamic-evaluation",
   "canal": "comando",
   "nombre": "wireframe-dynamic-evaluation",
-  "desc": "",
+  "desc": "Evalúa un wireframe abierto/cerrado con evaluación dinámica contra el modelo de bloques.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-dynamic-evaluation.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Requiere modelo y wireframe en memoria; diálogos Evaluation Wireframe Properties, Table View, Save Evaluation Results. Atajo wde."
  },
  {
   "id": "comando:wireframe-extract-separate",
   "canal": "comando",
   "nombre": "wireframe-extract-separate",
-  "desc": "",
+  "desc": "Crea wireframes o strings separados por cada pieza discreta de la interacción de dos wireframes.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-extract-separate.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Extract Separate (objetos, verify, 6 salidas, Single Object Output). Atajo wes. wireframe-merge abre el mismo diálogo."
  },
  {
   "id": "comando:wireframe-intersection",
   "canal": "comando",
   "nombre": "wireframe-intersection",
-  "desc": "",
+  "desc": "Crea un wireframe con el volumen común de dos wireframes.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-intersection.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Intersection (dos objetos, Verify, salida). Atajo win."
  },
  {
   "id": "comando:wireframe-merge",
   "canal": "comando",
   "nombre": "wireframe-merge",
-  "desc": "",
+  "desc": "Abre Extract Separate preconfigurado para fusionar dos wireframes en un objeto.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-merge.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Solo línea de comandos; mismo diálogo que wireframe-extract-separate."
  },
  {
   "id": "comando:wireframe-section-multiple",
   "canal": "comando",
   "nombre": "wireframe-section-multiple",
-  "desc": "",
+  "desc": "Crea varias strings por cortes con un conjunto de planos.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-section-multiple.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Multiple Section (plano, intervalo, salida). Atajo msl. Afín: WIREPE."
  },
  {
   "id": "comando:wireframe-section",
   "canal": "comando",
   "nombre": "wireframe-section",
-  "desc": "",
+  "desc": "Crea una string donde un plano definido corta un wireframe.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-section.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Section (wireframe, orientación/punto de plano, salida). Atajo csl. Afín de proceso: WIREPE (sección de wireframe a perímetros)."
  },
  {
   "id": "comando:wireframe-smooth",
   "canal": "comando",
   "nombre": "wireframe-smooth",
-  "desc": "",
+  "desc": "Suaviza un wireframe por pasadas sin perder vértices.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-smooth.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Smooth Wireframe (num. de pasadas). Atajo wfs."
  },
  {
   "id": "comando:wireframe-solid-hull",
   "canal": "comando",
   "nombre": "wireframe-solid-hull",
-  "desc": "",
+  "desc": "Obtiene la superficie externa de sólidos superpuestos (uniones sucesivas).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-solid-hull.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Solid Hull (selección de objeto); requiere cerrados y verificados. Atajo soh."
  },
  {
   "id": "comando:wireframe-split-multiple",
   "canal": "comando",
   "nombre": "wireframe-split-multiple",
-  "desc": "",
+  "desc": "Divide un sólido en varias partes con planos a distancia interplano.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-split-multiple.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Multiple Split. Partes a objetos separados."
  },
  {
   "id": "comando:wireframe-split-string",
   "canal": "comando",
   "nombre": "wireframe-split-string",
-  "desc": "",
+  "desc": "Divide un wireframe con una string de control proyectada.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-split-string.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); String seleccionada previamente + diálogo Split by String. Atajo spbs."
  },
  {
   "id": "comando:wireframe-split",
   "canal": "comando",
   "nombre": "wireframe-split",
-  "desc": "",
+  "desc": "Divide un sólido en dos con un plano (vista, az/inc+punto, VR o picking).",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-split.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Split (objeto, plano, capping). Atajo spli."
  },
  {
   "id": "comando:wireframe-surface-merge",
   "canal": "comando",
   "nombre": "wireframe-surface-merge",
-  "desc": "",
+  "desc": "Actualiza un DTM con otro (cookie-cutter), cerrando huecos con triángulos.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-surface-merge.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo de selección de las dos superficies. Atajo udt."
  },
  {
   "id": "comando:wireframe-surface-project",
   "canal": "comando",
   "nombre": "wireframe-surface-project",
-  "desc": "",
+  "desc": "Proyecta el borde de un DTM a un plano perpendicularmente.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-surface-project.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Project To Plane (objeto, plano, punto de referencia). Atajo pdv."
  },
  {
   "id": "comando:wireframe-union",
   "canal": "comando",
   "nombre": "wireframe-union",
-  "desc": "",
+  "desc": "Une dos sólidos en un wireframe.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-union.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Union (dos objetos, Verify, salida, Single Object Output). Atajo wun."
  },
  {
   "id": "comando:wireframe-verify",
   "canal": "comando",
   "nombre": "wireframe-verify",
-  "desc": "",
+  "desc": "Triangula el wireframe y busca normales consistentes; revisa bordes abiertos/compartidos y cruces.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-verify.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Wireframe Verify (tolerancias, duplicados). Atajo wvf."
  },
  {
   "id": "comando:wireframe-volume",
   "canal": "comando",
   "nombre": "wireframe-volume",
-  "desc": "",
+  "desc": "Reporta el volumen de un sólido o del volumen bajo/sobre un DTM contra un plano.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\wireframe-volume.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Diálogo Calculate Volume (wireframe, verify, cerrado/DTM, plano, densidad). Atajo wvo. Proceso afín: TRIVOL (volumen y estadísticas de un wireframe)."
  },
  {
   "id": "comando:write-all-strings",
   "canal": "comando",
   "nombre": "write-all-strings",
-  "desc": "",
+  "desc": "Escribe todas las strings en memoria a un archivo de strings nombrado.",
   "estado": "planeado",
   "via": "ParseCommand('<comando>') + respuestas",
   "origen": "Command_Help\\write-all-strings.htm",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "interacción: b (diálogo); Pregunta nombre de archivo (por defecto el actual) y filtro de salida; reemplaza strings con mismo PVALUE. Atajo wa. Falta saber si las respuestas se pasan por ParseCommand."
  },
  {
   "id": "comando:write-drillholes",
