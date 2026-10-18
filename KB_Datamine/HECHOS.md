@@ -9,7 +9,8 @@ Un hecho por línea, con su fuente. Sin fuente no entra.
 - `DmFile.dll` (typelib "Datamine File 1.0") está registrada desde `C:\MineSight\DmFile.dll`: MinePlan instala su propia copia. — `HKCR\TypeLib\{DD4DE81F-…}`.
 
 ## Automatización
-- Los scripts manejan Studio RM con `oDmApp.ParseCommand("<comando> <parámetros>")`; vale para procesos y comandos 3D. — ayuda `StudioRM\…\CreateIsoshells_Scripting.htm`, `make-dtm-from-objects.htm`.
+- La ayuda de algunos comandos 3D los corre con `oDmApp.ParseCommand("<comando> <parámetros>")`. — ayuda `StudioRM\…\CreateIsoshells_Scripting.htm`, `make-dtm-from-objects.htm`.
+- La ayuda de otros usa `oDmsApplication.ExecuteCommand("<comando>")`; no está claro cuándo va cada método ni si los dos sirven para procesos. — `Command_Help\drive-evaluation-switch.htm` (revisión del 18-10-2026).
 - Sintaxis de procesos: `&` archivos, `*` campos, `@` parámetros. — `Html\commands\*.xml` (323 procesos con archivos, campos, parámetros, rangos y defaults).
 - Studio RM graba y reproduce scripts de lo hecho en la interfaz. — `StudioRM_ScriptingTutorial\recording_and_playback_of_scripts.htm`.
 - ProgID `Datamine.StudioRM.Application` y 30 clases `Datamine.StudioRM.*` (Project, Commands, Selection, System…) registradas. — `HKCR`.
