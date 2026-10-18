@@ -1,7 +1,8 @@
 # Estado — 18-10-2026
 
 **Fase:** estudio y trazabilidad (F0). Servidor MCP aún no existe.
-**Mapa de funciones:** 1 406 vivas; **728 definidas / 1 406** (proceso 323, archivo 183, com 208, comando 14), **0 registradas / 1 406**.
+**Mapa de funciones:** 1 772 vivas; **742 definidas / 1 772** (proceso 323, archivo 183, com 222, comando 14), **0 registradas / 1 772**. 366 filas nuevas de la tabla oficial `command_tableXML.xml` (`scripts\f4`), con licencia, atajo y estado en Studio 3 en cada comando y proceso.
+**Tablero:** `tools\generar_tablero.py` → `_salidas\mapa\mapa_funciones.html` (mapa, flujo, pruebas de `datamine-mcp\tests\registro_pruebas.json`, ciclos del loop).
 **Inventario:** 344 binarios (210 propios, 32 .NET), 323 procesos con firma, 8 typelibs leídas, 42 CHM / 5 378 temas.
 
 **Último ciclo:** desglose de `comando` de los bloques F y C (60 filas: `link-*`, `wireframe-*`, `evaluate-*`, `create-ramp-string`, `extrude-strings` y 8 sueltas de FLUJO). Todas tienen desc y nota con la interacción: 14 definidas (conmutadores `*-switch` y `set-design-parameter`), 33 piden diálogo, 13 piden clics en 3D. Procesos afines anotados: `LINK3D`, `LINKPE`, `TRIVOL`, `TRIVAL`, `WIREPE`, `TRIFIL`, `WIREFILL`. Arreglado `generar_mapa.py`: ya no borra `desc` ni `origen`.

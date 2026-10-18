@@ -80,6 +80,23 @@ def desde_inventario():
                 filas.append(fila(f"{canal}:{t['nombre']}.{m['nombre']}" + (f"[{m['clase']}]" if m["clase"] in ("put", "putref") else ""),
                                   canal, f"{t['nombre']}.{m['nombre']}", m.get("ayuda"), "definido",
                                   f"COM {t['nombre']}.{m['nombre']}({ps}) -> {m['retorno']}", corto))
+    # Tabla oficial de comandos (scripts\f4): comandos y procesos sin ayuda propia + miembros COM citados por scripting.
+    ruta_tabla = os.path.join(INV, "tabla_comandos.json")
+    tabla = json.load(open(ruta_tabla, encoding="utf-8")) if os.path.exists(ruta_tabla) else []
+    ids = {f["id"] for f in filas}
+    for c in tabla:
+        n, tipo = c.get("Name", ""), c.get("Type", "")
+        nota = c.get("V3Notes", "")
+        if tipo == "Design" and f"comando:{n.lower()}" not in ids:
+            filas.append(fila(f"comando:{n.lower()}", "comando", n.lower(), nota, "planeado",
+                              "ParseCommand('<comando>') + respuestas", "Html\\scripting\\xml\\command_tableXML.xml"))
+        elif tipo == "Process" and f"proceso:{n.upper()}" not in ids:
+            filas.append(fila(f"proceso:{n.upper()}", "proceso", n.upper(), nota, "planeado",
+                              "proceso sin XML de firma", "Html\\scripting\\xml\\command_tableXML.xml"))
+        elif tipo == "Scripting" and c.get("V3ScriptCommand", "").startswith(("oDmApp.", "oScript.")):
+            m = c["V3ScriptCommand"].split("=")[0].strip()
+            filas.append(fila(f"com:script:{m}", "com", m, f"Reemplaza a {n} (Studio 2). {nota}".strip(), "definido",
+                              f"COM {m}", "Html\\scripting\\xml\\command_tableXML.xml"))
     for k, (desc, via) in MODULOS.items():
         filas.append(fila(f"modulo:{k}", "modulo", k, desc, "planeado", via, f"ayuda StudioRM\\{k}"))
     # Drivers de formato (Data Source Drivers): un driver por formato con ayuda propia.
@@ -98,6 +115,14 @@ def desde_inventario():
         filas.append(fila(f"{canal}:{b['nombre']}", canal, b["nombre"], f"{b['producto']} {b['version']}".strip(), "planeado",
                           f"{b['n_exports']} exports" if canal == "nativo" else "ensamblado .NET",
                           b["ruta"].replace(r"C:\Program Files\Datamine\StudioRM" + "\\", "")))
+    # Licencia, tipo, atajo y estado en Studio 3 de cada comando o proceso, según la tabla oficial.
+    meta = {c.get("Name", "").lower(): c for c in tabla}
+    for f in filas:
+        if f["canal"] in ("comando", "proceso"):
+            c = meta.get(f["nombre"].lower())
+            if c:
+                f["licencia"], f["atajo"] = c.get("License", ""), c.get("Quickkey", "")
+                f["v3"] = c.get("V3Status", "").capitalize()
     return filas
 
 

@@ -1,0 +1,346 @@
+<title>Mapa Datamine MCP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Ventana tipo Studio RM: cinta Office 2010 (azul en claro, negro en oscuro, los dos estilos BCGP que trae Bin\)
+   | Archivos del proyecto (tópicos) | ventana 3D (una celda por función) | Propiedades | Output con línea de comando | barra de estado */
+:root{
+  --chrome:#cfdcec; --ribbon-a:#ffffff; --ribbon-b:#dde8f5; --tab-on:#ffffff; --edge:#9db1cf; --edge-l:#c5d4e8;
+  --pane:#ffffff; --head-a:#e9f0f9; --head-b:#cddbee; --ink:#14263d; --muted:#56677e; --link:#1d5fa8;
+  --hot-a:#fff3c4; --hot-b:#fbd774; --hot-edge:#e3b44a; --sel:#d7e6f8; --sel-edge:#8fb2df;
+  --brand:#c8461b; --brand-ink:#ffffff; --status:#d4e1f1;
+  --vw-a:#56698a; --vw-b:#0c121d; --vw-ink:#e6ecf5; --vw-grid:rgba(255,255,255,.07); --cyan:#3fe0ff;
+  --reg:#2f7fd6; --val:#2e9e44; --def:#e0ad16; --pla:#d6453d; --des:#8a8f97;
+  --ui:"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif; --mono:Consolas,"Lucida Console",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --chrome:#2a2a2a; --ribbon-a:#525252; --ribbon-b:#3c3c3c; --tab-on:#4a4a4a; --edge:#161616; --edge-l:#5a5a5a;
+  --pane:#2f2f2f; --head-a:#4b4b4b; --head-b:#383838; --ink:#ececec; --muted:#a9a9a9; --link:#8cc0ff;
+  --hot-a:#7a6326; --hot-b:#5d4a16; --hot-edge:#c69a32; --sel:#3d4f66; --sel-edge:#6f8db3;
+  --brand:#d4572a; --brand-ink:#ffffff; --status:#3a3a3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --chrome:#2a2a2a; --ribbon-a:#525252; --ribbon-b:#3c3c3c; --tab-on:#4a4a4a; --edge:#161616; --edge-l:#5a5a5a;
+  --pane:#2f2f2f; --head-a:#4b4b4b; --head-b:#383838; --ink:#ececec; --muted:#a9a9a9; --link:#8cc0ff;
+  --hot-a:#7a6326; --hot-b:#5d4a16; --hot-edge:#c69a32; --sel:#3d4f66; --sel-edge:#6f8db3;
+  --brand:#d4572a; --brand-ink:#ffffff; --status:#3a3a3a; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--chrome);color:var(--ink);font:12px/1.35 var(--ui);display:flex;flex-direction:column;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:1px dotted var(--ink);outline-offset:1px}
+code{font:11px var(--mono)}
+/* barra de título */
+.title{display:flex;align-items:center;gap:8px;padding:4px max(16px,env(safe-area-inset-left,0px)) 4px max(10px,env(safe-area-inset-left,0px));
+  background:linear-gradient(var(--ribbon-a),var(--ribbon-b));border-bottom:1px solid var(--edge-l)}
+.logo{width:18px;height:18px;background:var(--brand);color:var(--brand-ink);font:700 9px var(--ui);display:grid;place-items:center;flex:none}
+.title h1{margin:0;font:12px var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.title .gen{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}
+/* cinta */
+.tabs{display:flex;gap:2px;align-items:flex-end;padding:3px 6px 0;background:var(--ribbon-b);overflow-x:auto}
+.app{background:var(--brand);color:var(--brand-ink);border:1px solid var(--brand);padding:3px 14px;cursor:pointer;margin-right:4px}
+.app[aria-pressed="true"]{filter:brightness(1.12)}
+.tab{background:none;border:1px solid transparent;border-bottom:0;padding:3px 13px;cursor:pointer;white-space:nowrap}
+.tab:hover{border-color:var(--edge-l)}
+.tab[aria-selected="true"]{background:var(--tab-on);border-color:var(--edge);position:relative;top:1px}
+.ribbon{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;background:linear-gradient(var(--tab-on),var(--ribbon-b));border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);min-height:74px}
+.grp{display:flex;flex-direction:column;justify-content:space-between;padding:4px 8px 2px;border-right:1px solid var(--edge-l);min-width:0}
+.grp .row{display:flex;flex-wrap:wrap;gap:3px 4px;align-items:center}
+.grp .lab{text-align:center;color:var(--muted);font-size:11px;padding-top:3px}
+.rb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:1px solid transparent;padding:2px 6px;cursor:pointer;min-width:58px}
+.rb .ic{width:16px;height:16px;display:block}
+.rb:hover,.sm:hover{background:linear-gradient(var(--hot-a),var(--hot-b));border-color:var(--hot-edge)}
+.rb[aria-pressed="true"],.sm[aria-pressed="true"]{background:linear-gradient(var(--hot-b),var(--hot-a));border-color:var(--hot-edge)}
+.sm{background:none;border:1px solid transparent;padding:2px 6px;cursor:pointer;display:flex;gap:5px;align-items:center}
+select,input[type="search"]{background:var(--pane);border:1px solid var(--edge);padding:2px 4px;border-radius:0;max-width:190px}
+.kpi{margin-left:auto;display:grid;grid-template-columns:repeat(5,auto);gap:0 12px;align-content:center;padding:4px 12px;font-variant-numeric:tabular-nums}
+.kpi b{display:block;font:600 16px var(--ui)}
+.kpi span{font-size:11px;color:var(--muted)}
+.kpi .pct{grid-column:1/-1;margin-top:3px;height:6px;background:var(--edge-l);display:flex}
+.kpi .pct i{display:block;height:100%}
+/* área de trabajo */
+main{flex:1 1 auto;min-height:0;display:flex;gap:3px;padding:3px}
+.pane{background:var(--pane);border:1px solid var(--edge);display:flex;flex-direction:column;min-height:0;min-width:0}
+.pane>h2{margin:0;background:linear-gradient(var(--head-a),var(--head-b));border-bottom:1px solid var(--edge);font:12px var(--ui);padding:3px 7px;display:flex;justify-content:space-between;gap:8px}
+.pane>h2 span:last-child{color:var(--muted)}
+.scroll{overflow:auto;flex:1 1 auto;min-height:0}
+#pf{flex:0 0 260px}
+.cols,.tr{display:grid;grid-template-columns:1fr 32px 32px 32px;padding:2px 6px;text-align:right;gap:2px}
+.cols{font-size:11px;color:var(--muted);border-bottom:1px solid var(--edge-l)}
+.cols span:first-child,.tr .nm{text-align:left}
+.tr{width:100%;background:none;border:1px solid transparent;cursor:pointer;align-items:center}
+.tr .nm{display:flex;gap:6px;align-items:center;min-width:0}
+.tr .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .n{font:11px var(--mono)}
+.tr:hover{background:var(--sel)}
+.tr.on{background:var(--sel);border-color:var(--sel-edge)}
+.tr.sub{padding-left:24px;color:var(--muted)}
+.fold{flex:none;width:14px;height:11px;background:#e8c35a;border:1px solid #a9841c;position:relative;margin-top:2px}
+.fold::before{content:"";position:absolute;left:-1px;top:-4px;width:6px;height:3px;background:#e8c35a;border:1px solid #a9841c;border-bottom:0}
+.tbl{flex:none;width:12px;height:12px;border:1px solid var(--muted);background:linear-gradient(var(--muted) 0 3px,transparent 3px)}
+#cw{flex:1 1 auto}
+.wtabs{display:flex;gap:2px;padding:3px 4px 0;background:var(--head-b);border-bottom:1px solid var(--edge)}
+.wtabs b{font-weight:400;padding:2px 12px;border:1px solid var(--edge);border-bottom:0;background:var(--pane)}
+.wtabs span{padding:2px 8px;color:var(--muted)}
+.view{flex:1 1 auto;min-height:0;overflow:auto}
+#v3d{background:radial-gradient(120% 90% at 50% 0%,var(--vw-a),var(--vw-b));color:var(--vw-ink);padding:10px 12px;
+  background-image:linear-gradient(var(--vw-grid) 1px,transparent 1px),linear-gradient(90deg,var(--vw-grid) 1px,transparent 1px),radial-gradient(120% 90% at 50% 0%,var(--vw-a),var(--vw-b));
+  background-size:48px 48px,48px 48px,auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 18px;align-content:start}
+.g{cursor:pointer;border:1px solid transparent;padding:5px 6px;background:none;color:inherit;text-align:left;min-width:0}
+.g.on{border-color:var(--cyan)}
+.g h3{margin:0 0 5px;font:11px var(--ui);display:flex;justify-content:space-between;gap:6px}
+.g h3 em{font-style:normal;font-family:var(--mono);opacity:.8}
+.waf{display:flex;flex-wrap:wrap;gap:4px 8px}
+.grpw{display:flex;flex-wrap:wrap;gap:2px}
+.sq{width:10px;height:10px;display:block;cursor:pointer}
+.b1{background:var(--reg)}.g1{background:var(--val)}.y1{background:var(--def)}.r1{background:var(--pla)}.x1{background:var(--des)}
+.sq.dim{opacity:.13}
+.sq.on{outline:2px solid var(--cyan);outline-offset:1px}
+.sq.live{outline:2px solid #fff;outline-offset:1px;animation:pulso 1s infinite}
+@keyframes pulso{50%{outline-color:var(--cyan)}}
+@media (prefers-reduced-motion:reduce){.sq.live{animation:none}}
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;opacity:.9}
+.legend span{display:flex;gap:5px;align-items:center}
+/* vistas de tabla (Flujo, Pruebas, Canales) */
+.doc{padding:10px 12px;display:flex;flex-direction:column;gap:14px}
+.doc h3{margin:0;font:600 12px var(--ui);padding-bottom:3px;border-bottom:1px solid var(--edge-l)}
+.grid{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.grid th{background:linear-gradient(var(--head-a),var(--head-b));border:1px solid var(--edge-l);font-weight:400;text-align:left;padding:2px 6px;color:var(--muted);white-space:nowrap}
+.grid td{border:1px solid var(--edge-l);padding:3px 6px;vertical-align:top}
+.grid tr.clic{cursor:pointer}
+.grid tr.clic:hover td{background:var(--sel)}
+.grid td.id{font:11px var(--mono);white-space:nowrap}
+.wrapx{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:2px;align-items:center;min-width:60px}
+.pill{display:inline-block;padding:0 6px;border:1px solid currentColor;font-size:11px;white-space:nowrap}
+.ok{color:var(--val)}.fa{color:var(--pla)}.ob{color:var(--def)}.pa{color:var(--reg)}.nd{color:var(--muted)}
+.bar{display:flex;height:11px;background:var(--edge-l);min-width:80px}
+.bar i{display:block;height:100%}
+.cr{display:grid;grid-template-columns:minmax(90px,170px) 1fr minmax(110px,170px);gap:10px;align-items:center;padding:3px 0;width:100%;background:none;border:0;text-align:left;cursor:pointer}
+.cr:hover{background:var(--sel)}
+.cr .cx{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cr small{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ol.next{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+/* propiedades */
+#pp{flex:0 0 340px}
+.pg{display:grid;grid-template-columns:110px 1fr;font-size:12px}
+.pg .cat{grid-column:1/-1;background:linear-gradient(var(--head-a),var(--head-b));border-bottom:1px solid var(--edge-l);padding:2px 6px;font-weight:600}
+.pg .k{padding:2px 6px;color:var(--muted);border-bottom:1px solid var(--edge-l);border-right:1px solid var(--edge-l)}
+.pg .v{padding:2px 6px;border-bottom:1px solid var(--edge-l);overflow-wrap:anywhere;min-width:0}
+.fn{display:grid;grid-template-columns:auto 1fr;gap:0 7px;padding:3px 7px;cursor:pointer;border:1px solid transparent;align-items:baseline;width:100%;background:none;text-align:left}
+.fn .dot{width:9px;height:9px;align-self:center}
+.fn .nm{font:12px var(--mono);overflow-wrap:anywhere}
+.fn .nt{grid-column:2;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.fn:hover{background:var(--sel)}
+.fn.on{background:var(--sel);border-color:var(--sel-edge)}
+.help{padding:8px 10px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.help b{color:var(--ink);font-weight:600}
+.help .k{display:flex;gap:6px;align-items:baseline}
+.help .k i{flex:none;width:9px;height:9px;display:block;margin-top:2px}
+/* output y estado */
+#out{flex:0 0 auto;margin:0 3px 3px}
+#log{font:11px var(--mono);padding:3px 8px;min-height:30px;max-height:58px;overflow:auto;white-space:pre-wrap}
+.cmd{display:flex;gap:6px;align-items:center;border-top:1px solid var(--edge-l);padding:3px 8px}
+.cmd label{font:11px var(--mono);color:var(--muted)}
+.cmd input{flex:1 1 auto;min-width:0;max-width:none;border:0;background:transparent;font:12px var(--mono);padding:2px 0}
+.status{display:flex;gap:14px;flex-wrap:wrap;padding:2px max(16px,env(safe-area-inset-right,0px)) calc(2px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--status);border-top:1px solid var(--edge);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.status b{color:var(--ink);font-weight:400}
+#tip{position:fixed;z-index:5;pointer-events:none;background:#ffffe1;color:#000;border:1px solid #000;font-size:11px;padding:2px 5px;max-width:300px}
+#back{position:absolute;inset:0;background:var(--pane);z-index:4;overflow:auto;padding:16px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px}
+#back h2{margin:0;font:600 15px var(--ui);text-wrap:balance}
+#back p,#back li{max-width:72ch}
+.wk{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+@media (max-width:900px){
+  main{flex-direction:column} #pf{flex:0 0 auto;max-height:24vh} #cw{flex:1 1 55vh} #pp{flex:0 0 auto;max-height:40vh}
+  .kpi{margin-left:0} .ribbon{min-height:0}
+}
+</style>
+
+<div class="title"><span class="logo">RM</span><h1>Studio RM 1.3.36 — Datamine MCP · mapa de funciones</h1><span class="gen" id="gen"></span></div>
+<div class="tabs" role="tablist">
+  <button class="app" id="appbtn" aria-pressed="false">Archivo</button>
+  <button class="tab" role="tab" data-v="mapa" aria-selected="true">Mapa</button>
+  <button class="tab" role="tab" data-v="flujo" aria-selected="false">Flujo</button>
+  <button class="tab" role="tab" data-v="pruebas" aria-selected="false">Pruebas</button>
+  <button class="tab" role="tab" data-v="canales" aria-selected="false">Canales</button>
+</div>
+<div class="ribbon">
+  <div class="grp"><div class="row" id="estados"></div><div class="lab">Estado</div></div>
+  <div class="grp"><div class="row" style="flex-direction:column;align-items:stretch">
+      <select id="canal" aria-label="Canal"><option value="">Todos los canales</option></select>
+      <select id="lic" aria-label="Licencia"><option value="">Todas las licencias</option></select></div><div class="lab">Filtro</div></div>
+  <div class="grp"><div class="row" style="flex-direction:column;align-items:stretch">
+      <select id="orden" aria-label="Orden"><option value="flujo">Orden del inventario</option><option value="avance">Más avanzado primero</option><option value="falta">Más pendiente primero</option></select>
+      <button class="sm" id="csv">Copiar CSV de lo visible</button></div><div class="lab">Vista</div></div>
+  <div class="kpi" id="kpi"></div>
+</div>
+<div class="wk">
+<main>
+  <section class="pane" id="pf"><h2><span>Archivos del proyecto</span><span id="pfinfo"></span></h2>
+    <div class="cols"><span>Tópico</span><span title="Registradas + validadas">Reg</span><span title="Definidas">Def</span><span title="Planeadas">Plan</span></div>
+    <div class="scroll" id="tree"></div></section>
+  <section class="pane" id="cw"><div class="wtabs"><b id="wname">3D</b><span id="winfo"></span></div>
+    <div class="view" id="v3d"></div>
+    <div class="view" id="vflujo" hidden></div>
+    <div class="view" id="vpruebas" hidden></div>
+    <div class="view" id="vcanales" hidden></div></section>
+  <section class="pane" id="pp"><h2><span>Propiedades</span><span id="ppinfo"></span></h2>
+    <div class="scroll" id="props"></div></section>
+</main>
+<section class="pane" id="out"><h2><span>Output</span><span></span></h2><div id="log"></div>
+  <div class="cmd"><label for="q">Comando:</label><input id="q" type="search" placeholder="nombre, atajo (p. ej. r2) o texto; Enter selecciona" autocomplete="off"></div></section>
+<div id="back" hidden></div>
+</div>
+<div class="status" id="status"></div>
+<div id="tip" hidden></div>
+
+<script>
+// GENERADO por tools/generar_tablero.py desde datamine-mcp/server/recetas/funciones.json, FLUJO.md, ESTADO.md,
+// datamine-mcp/tests/registro_pruebas.json y _salidas/loop/loop.log: no editar a mano.
+const DATA=/*DATOS*/;
+const ST={b:"Registrado",g:"Validado",y:"Definido",r:"Planeado",x:"Descartado"};
+const STC={b:"var(--reg)",g:"var(--val)",y:"var(--def)",r:"var(--pla)",x:"var(--des)"};
+const CN=DATA.canales;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>");
+const all=DATA.filas.map((p,i)=>({s:p[0],n:p[1],d:p[2],v:p[3],c:p[4],o:p[5],nt:p[6],l:p[7],a:p[8],v3:p[9],tools:p[10],pr:p[11],t:p[12],sub:p[13],id:p[14],i}));
+const T=DATA.topicos;
+const cnt=l=>{const c={b:0,g:0,y:0,r:0,x:0};l.forEach(x=>c[x.s]++);return c};
+const vivos=c=>c.b+c.g+c.y+c.r;
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+let filtro=null,q="",canal="",lic="",selT=null,selS=null,fn=null,orden="flujo",viva=null,vista="mapa";
+const pasa=l=>(!filtro||l.s===filtro)&&(!canal||l.c===canal)&&(!lic||l.l===lic)&&(!q||(l.n+" "+l.d+" "+l.o+" "+l.nt+" "+l.a+" "+l.v).toLowerCase().includes(q));
+const de=ti=>all.filter(l=>l.t===ti);
+function log(t){const L=$("log");L.textContent=t+"\n"+L.textContent.split("\n").slice(0,6).join("\n")}
+
+// --- cinta
+$("estados").innerHTML=Object.keys(ST).map(k=>`<button class="rb" data-f="${k}" aria-pressed="false"><i class="ic ${k}1"></i>${ST[k]}</button>`).join("");
+{const cc={},ll={};all.forEach(l=>{cc[l.c]=(cc[l.c]||0)+1;if(l.l)ll[l.l]=(ll[l.l]||0)+1});
+ $("canal").innerHTML+=Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(k=>`<option value="${esc(k)}">${esc(k)} (${cc[k]})</option>`).join("");
+ $("lic").innerHTML+=Object.keys(ll).sort((a,b)=>ll[b]-ll[a]).map(k=>`<option value="${esc(k)}">${esc(k)}${DATA.licencias[k]?" · "+esc(DATA.licencias[k]):""} (${ll[k]})</option>`).join("")}
+function kpi(){const c=cnt(all),n=vivos(c);
+  const seg=(k)=>c[k]?`<i style="width:${100*c[k]/n}%;background:${STC[k]}" title="${c[k]} ${ST[k]}"></i>`:"";
+  $("kpi").innerHTML=`<div><b>${n}</b><span>funciones vivas</span></div><div><b style="color:var(--reg)">${c.b+c.g}</b><span>registradas ${pct(c.b+c.g,n)} %</span></div>`
+   +`<div><b style="color:var(--def)">${c.y}</b><span>definidas ${pct(c.y,n)} %</span></div><div><b style="color:var(--pla)">${c.r}</b><span>planeadas ${pct(c.r,n)} %</span></div>`
+   +`<div><b style="color:var(--des)">${c.x}</b><span>descartadas</span></div><div class="pct">${seg("b")}${seg("g")}${seg("y")}${seg("r")}</div>`;
+  $("status").innerHTML=`<span>Listo</span><span>Mapa: <b>${c.b+c.g}</b> registradas · <b>${c.y}</b> definidas · <b>${c.r}</b> planeadas de <b>${n}</b></span>`
+   +`<span>Flujo: <b>${DATA.flujo.reduce((s,b)=>s+b.tareas.length,0)}</b> tareas</span><span>Pruebas: <b>${DATA.pruebas.length}</b> · ciclos del loop: <b>${DATA.ciclos.length}</b></span><span>${esc(DATA.version)}</span>`;
+  $("gen").textContent="Generado "+DATA.generado}
+
+// --- árbol de tópicos (Archivos del proyecto)
+function ordenT(){const idx=T.map((_,i)=>i),av=i=>{const c=cnt(de(i));return (c.b+c.g+c.y*.5)/Math.max(1,vivos(c))};
+  if(orden==="avance")idx.sort((a,b)=>av(b)-av(a));if(orden==="falta")idx.sort((a,b)=>av(a)-av(b));return idx}
+function pintaArbol(){const idx=ordenT();
+  $("tree").innerHTML=idx.map(ti=>{const k=cnt(de(ti).filter(pasa));const head=`<button class="tr${selT===ti&&selS===null?" on":""}" data-t="${ti}"><span class="nm"><i class="fold"></i><span>${esc(T[ti][0])}</span></span><span class="n">${k.b+k.g}</span><span class="n">${k.y}</span><span class="n">${k.r}</span></button>`;
+    if(selT!==ti)return head;
+    return head+T[ti][2].map((s,si)=>{const k2=cnt(de(ti).filter(l=>l.sub===si&&pasa(l)));return `<button class="tr sub${selS===si?" on":""}" data-t="${ti}" data-s="${si}"><span class="nm"><i class="tbl"></i><span>${esc(s)}</span></span><span class="n">${k2.b+k2.g}</span><span class="n">${k2.y}</span><span class="n">${k2.r}</span></button>`}).join("")}).join("");
+  $("pfinfo").textContent=T.length+" tópicos"}
+
+// --- ventana 3D
+function pinta3D(){const idx=ordenT();
+  $("v3d").innerHTML=`<div class="legend">${Object.keys(ST).map(k=>`<span><i class="sq ${k}1"></i>${ST[k]}</span>`).join("")}<span>· una celda por función · clic: propiedades</span></div>`+idx.map(ti=>{const t=T[ti],mine=de(ti),k=cnt(mine);
+    const waf=t[2].map((s,si)=>`<span class="grpw" title="${esc(s)}">`+mine.filter(l=>l.sub===si).map(l=>`<i class="sq ${l.s}1${pasa(l)?"":" dim"}${fn===l.i?" on":""}${viva===l.i?" live":""}" data-i="${l.i}"></i>`).join("")+`</span>`).join("");
+    return `<button class="g${selT===ti?" on":""}" data-t="${ti}"><h3><span>${esc(t[0])}</span><em>${mine.length} · ${pct(k.b+k.g+k.y,vivos(k))} % def.</em></h3><span class="waf">${waf}</span></button>`}).join("");
+  $("winfo").textContent=[filtro?ST[filtro]:"",canal?"canal "+canal:"",lic?"licencia "+lic:"",q?'"'+q+'"':""].filter(Boolean).join(" · ")||"todas las funciones"}
+
+// --- flujo
+function chip(i){const l=all[i];return `<i class="sq ${l.s}1${fn===i?" on":""}" data-i="${i}" title="${esc(l.n)} — ${ST[l.s]}"></i>`}
+function pintaFlujo(){
+  $("vflujo").innerHTML=`<div class="doc">${DATA.flujo.map(b=>`<div><h3>${esc(b.titulo)}</h3><div class="wrapx"><table class="grid"><tr><th>Tarea</th><th>Qué</th><th>Vía Datamine</th><th>Funciones del mapa</th><th>Listas</th><th>Estado</th></tr>`
+   +b.tareas.map(t=>{const k=cnt(t.refs.map(i=>all[i]));const n=t.refs.length,lis=k.b+k.g+k.y;
+     return `<tr><td class="id">${esc(t.id)}</td><td>${esc(t.que)}</td><td>${md(t.via)}</td><td><span class="chips">${t.refs.map(chip).join("")||'<span class="nd">—</span>'}${t.extra?`<span class="nd">${esc(t.extra)}</span>`:""}</span></td>`
+       +`<td style="min-width:90px"><div class="bar" title="${lis} de ${n} definidas o registradas">${n?`<i style="width:${100*(k.b+k.g)/n}%;background:var(--reg)"></i><i style="width:${100*k.y/n}%;background:var(--def)"></i><i style="width:${100*k.r/n}%;background:var(--pla)"></i>`:""}</div><span class="nd">${lis}/${n}</span></td>`
+       +`<td><span class="pill ${t.estado==="falta"?"fa":t.estado==="vivo"||t.estado==="consola"?"ok":"ob"}">${esc(t.estado)}</span></td></tr>`}).join("")+`</table></div></div>`).join("")}</div>`}
+
+// --- pruebas
+function pintaPruebas(){const cls=r=>({OK:"ok",FALLA:"fa",PARCIAL:"ob",OBS:"ob"}[r]||"nd");
+  $("vpruebas").innerHTML=`<div class="doc"><div><h3>Siguientes 3 (ESTADO.md)</h3><ol class="next">${DATA.siguientes.map(s=>`<li>${md(s)}</li>`).join("")}</ol></div>`
+   +`<div><h3>Pruebas y comprobaciones</h3><div class="wrapx"><table class="grid"><tr><th>Fecha</th><th>Tipo</th><th>Prueba</th><th>Resultado</th><th>Números</th><th>Fuente</th></tr>`
+   +DATA.pruebas.map(p=>`<tr><td class="id">${esc(p.fecha)}</td><td>${esc(p.tipo)}</td><td>${md(p.prueba)}</td><td><span class="pill ${cls(p.resultado)}">${esc(p.resultado)}</span></td><td>${md(p.numeros)}</td><td><code>${esc(p.fuente)}</code></td></tr>`).join("")+`</table></div></div>`
+   +`<div><h3>Ciclos del loop (claude -p)</h3><div class="wrapx"><table class="grid"><tr><th>Inicio</th><th>Rama</th><th>Procedimiento</th><th>Resultado</th><th>Turnos</th><th>Costo equiv.</th></tr>`
+   +(DATA.ciclos.length?DATA.ciclos.map(c=>`<tr><td class="id">${esc(c.fecha)}</td><td><code>${esc(c.rama)}</code></td><td>${esc(c.proc)}</td><td><span class="pill ${/^CICLO_OK/.test(c.res)?"ok":/FALLA|cortado|sin JSON/.test(c.res)?"fa":"nd"}">${esc(c.res)}</span></td><td>${esc(c.turnos)}</td><td>${esc(c.costo)}</td></tr>`).join(""):`<tr><td colspan="6" class="nd">Sin ciclos todavía.</td></tr>`)+`</table></div></div>`
+   +`<div><h3>Fallas abiertas</h3><ol class="next">${DATA.fallas.map(s=>`<li>${md(s)}</li>`).join("")}</ol></div></div>`}
+
+// --- canales y licencias
+function barras(g,desc){const ks=Object.keys(g).sort((a,b)=>vivos(g[b])-vivos(g[a]));
+  return ks.map(k=>{const c=g[k],n=Math.max(1,vivos(c)),seg=(v,s)=>v?`<i class="${s}1" style="width:${100*v/n}%" title="${v} ${ST[s]}"></i>`:"";
+   return `<button class="cr" data-k="${esc(k)}"><span><b>${esc(k)}</b><small>${esc(desc[k]||"")}</small></span><span class="bar">${seg(c.b,"b")}${seg(c.g,"g")}${seg(c.y,"y")}${seg(c.r,"r")}</span><span class="cx">${pct(c.b+c.g+c.y,n)} % def. · ${vivos(c)}</span></button>`}).join("")}
+function pintaCanales(){const gc={},gl={};all.forEach(l=>{(gc[l.c]=gc[l.c]||{b:0,g:0,y:0,r:0,x:0})[l.s]++;if(l.l)(gl[l.l]=gl[l.l]||{b:0,g:0,y:0,r:0,x:0})[l.s]++});
+  $("vcanales").innerHTML=`<div class="doc"><div><h3>Avance por canal (cómo llega el MCP a cada función)</h3><div id="bc">${barras(gc,CN)}</div></div>`
+   +`<div><h3>Comandos y procesos por licencia de Studio RM (command_tableXML.xml)</h3><div id="bl">${barras(gl,DATA.licencias)}</div></div></div>`}
+
+// --- propiedades
+function fila(l,ctx){return `<button class="fn${fn===l.i?" on":""}" data-i="${l.i}"><span class="dot ${l.s}1"></span><span class="nm">${esc(l.n)}</span><span class="nt">${esc(l.c)}${l.l?" · "+esc(l.l):""}${ctx?" · "+esc(T[l.t][0]):""}${l.d?" — "+esc(l.d):""}</span></button>`}
+function pintaProps(){const P=$("props");
+  if(fn!==null){const l=all[fn];$("ppinfo").textContent=ST[l.s];
+    const r=(k,v)=>v?`<div class="k">${k}</div><div class="v">${v}</div>`:"";
+    const refs=DATA.flujo.flatMap(b=>b.tareas.filter(t=>t.refs.includes(l.i)).map(t=>t.id));
+    P.innerHTML=`<div class="pg"><div class="cat">Función</div>${r("Nombre","<code>"+esc(l.n)+"</code>")}${r("Id","<code>"+esc(l.id)+"</code>")}${r("Estado",`<span class="pill" style="color:${STC[l.s]}">${ST[l.s]}</span>`)}${r("Descripción",esc(l.d))}`
+     +`<div class="cat">Vía hacia Datamine</div>${r("Canal",esc(l.c)+(CN[l.c]?`<br><span class="nd">${esc(CN[l.c])}</span>`:""))}${r("Vía","<code>"+esc(l.v)+"</code>")}${r("Licencia",esc(l.l)+(DATA.licencias[l.l]?" · "+esc(DATA.licencias[l.l]):""))}${r("Atajo",l.a?"<code>"+esc(l.a)+"</code>":"")}${r("Studio 3",esc(l.v3))}`
+     +`<div class="cat">Trazabilidad</div>${r("Origen","<code>"+esc(l.o)+"</code>")}${r("Nota",esc(l.nt))}${r("Tools",esc((l.tools||[]).join(", "))||'<span class="nd">ninguna aún</span>')}${r("Pruebas",esc((l.pr||[]).join(", "))||'<span class="nd">ninguna aún</span>')}${r("Tareas",refs.length?refs.map(esc).join(", "):"")}`
+     +`<div class="cat">Ubicación</div>${r("Tópico",esc(T[l.t][0]))}${r("Grupo",esc(T[l.t][2][l.sub]))}</div>`;return}
+  if(selT!==null){const mine=de(selT).filter(l=>(selS===null||l.sub===selS)&&pasa(l));const k=cnt(de(selT));
+    $("ppinfo").textContent=`${mine.length} visibles`;
+    P.innerHTML=`<div class="help"><b>${esc(T[selT][0])}${selS!==null?" · "+esc(T[selT][2][selS]):""}</b><span>${esc(T[selT][1])}</span><span>${k.b+k.g} registradas · ${k.y} definidas · ${k.r} planeadas${k.x?" · "+k.x+" descartadas":""}</span></div>`
+     +mine.slice(0,400).map(l=>fila(l)).join("")+(mine.length>400?`<div class="help">… y ${mine.length-400} más: filtra con la línea de comando.</div>`:"");return}
+  const ls=(filtro||q||canal||lic)?all.filter(pasa):[];
+  if(ls.length){$("ppinfo").textContent=ls.length+" funciones";P.innerHTML=ls.slice(0,400).map(l=>fila(l,true)).join("");return}
+  $("ppinfo").textContent="";
+  P.innerHTML=`<div class="help"><b>Cada celda de la ventana 3D es una función real de Datamine.</b>
+   <span class="k"><i class="b1"></i>Registrada: el MCP la usa por una tool con prueba automática que pasa.</span>
+   <span class="k"><i class="g1"></i>Validada: probada a mano contra Datamine, aún sin tool.</span>
+   <span class="k"><i class="y1"></i>Definida: se conoce la vía y la firma (proceso con su XML, método COM, comando sin clics).</span>
+   <span class="k"><i class="r1"></i>Planeada: existe en Studio RM, pero falta saber cómo llamarla sin la interfaz.</span>
+   <span class="k"><i class="x1"></i>Descartada: sin vía, con razón técnica comprobada; no cuenta en el porcentaje.</span>
+   <span>Elige un tópico en <b>Archivos del proyecto</b> o una celda. En la línea <b>Comando</b> puedes escribir un nombre o un atajo de Studio RM (p. ej. <code>r2</code>, <code>tde</code>) y pulsar Enter.</span>
+   <span><b>Flujo</b> cruza las tareas de FLUJO.md con las funciones que usan. <b>Pruebas</b> reúne inventarios, pruebas del CLI, revisiones y ciclos del loop.</span></div>`}
+
+function pinta(){kpi();pintaArbol();
+  ["mapa","flujo","pruebas","canales"].forEach(v=>{$(v==="mapa"?"v3d":"v"+v).hidden=vista!==v});
+  $("wname").textContent={mapa:"3D",flujo:"Tabla · FLUJO.md",pruebas:"Tabla · pruebas",canales:"Gráfico · canales"}[vista];
+  if(vista==="mapa")pinta3D();if(vista==="flujo"){pintaFlujo();$("winfo").textContent=DATA.flujo.length+" bloques"}
+  if(vista==="pruebas"){pintaPruebas();$("winfo").textContent=DATA.pruebas.length+" pruebas"}if(vista==="canales"){pintaCanales();$("winfo").textContent="clic en una barra filtra el mapa"}
+  pintaProps();const on=$("props").querySelector(".fn.on");if(on)on.scrollIntoView({block:"nearest"})}
+
+function elige(i){fn=i;if(i!==null){const l=all[i];selT=l.t;log(`${ST[l.s]}: ${l.n} — ${l.v}${l.o?" · "+l.o:""}`)}pinta()}
+// --- eventos
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{vista=b.dataset.v;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));
+  $("back").hidden=true;$("appbtn").setAttribute("aria-pressed","false");try{localStorage.setItem("dm-vista",vista)}catch(e){}pinta()});
+$("estados").addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)return;filtro=filtro===b.dataset.f?null:b.dataset.f;
+  document.querySelectorAll(".rb").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===filtro));fn=null;pinta()});
+$("canal").onchange=e=>{canal=e.target.value;fn=null;pinta()};
+$("lic").onchange=e=>{lic=e.target.value;fn=null;pinta()};
+$("orden").onchange=e=>{orden=e.target.value;pinta()};
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();fn=null;pinta()});
+$("q").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const s=e.target.value.trim().toLowerCase();if(!s)return;
+  const l=all.find(x=>x.a&&x.a.toLowerCase()===s)||all.find(x=>x.n.toLowerCase()===s)||all.find(pasa);
+  if(l){if(vista!=="mapa"&&vista!=="flujo")document.querySelector('.tab[data-v="mapa"]').click();elige(l.i)}else log("No hay ninguna función que coincida con "+s)});
+$("tree").addEventListener("click",e=>{const r=e.target.closest(".tr");if(!r)return;const t=+r.dataset.t,s=r.dataset.s==null?null:+r.dataset.s;
+  if(s===null){selT=(selT===t&&selS===null&&fn===null)?null:t;selS=null}else{selT=t;selS=selS===s?null:s}fn=null;
+  if(selT!==null){const k=cnt(de(selT));log(`${T[selT][0]}: ${k.b+k.g} registradas, ${k.y} definidas, ${k.r} planeadas`)}pinta()});
+$("v3d").addEventListener("click",e=>{const s=e.target.closest(".sq");if(s&&s.dataset.i){elige(+s.dataset.i);return}const g=e.target.closest(".g");if(!g)return;const t=+g.dataset.t;selT=selT===t?null:t;selS=null;fn=null;pinta()});
+$("vflujo").addEventListener("click",e=>{const s=e.target.closest(".sq");if(s&&s.dataset.i)elige(+s.dataset.i)});
+$("vcanales").addEventListener("click",e=>{const r=e.target.closest(".cr");if(!r)return;const k=r.dataset.k,enL=!!r.closest("#bl");
+  if(enL){lic=lic===k?"":k;$("lic").value=lic}else{canal=canal===k?"":k;$("canal").value=canal}fn=null;document.querySelector('.tab[data-v="mapa"]').click()});
+$("props").addEventListener("click",e=>{const r=e.target.closest(".fn");if(r)elige(+r.dataset.i)});
+for(const id of ["v3d","vflujo"]){$(id).addEventListener("mousemove",e=>{const s=e.target.closest(".sq");const tip=$("tip");if(!s||!s.dataset.i){tip.hidden=true;return}const l=all[+s.dataset.i];
+  tip.textContent=l.n+" — "+ST[l.s]+(l.l?" · "+l.l:"");tip.hidden=false;tip.style.left=Math.min(e.clientX+12,innerWidth-310)+"px";tip.style.top=(e.clientY+16)+"px"});
+  $(id).addEventListener("mouseleave",()=>$("tip").hidden=true)}
+$("csv").onclick=()=>{const ls=all.filter(pasa),h=["estado","topico","grupo","funcion","id","canal","via","licencia","atajo","origen","nota"];
+  const e2=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"';
+  const txt=h.map(e2).join(",")+"\n"+ls.map(l=>[ST[l.s],T[l.t][0],T[l.t][2][l.sub],l.n,l.id,l.c,l.v,l.l,l.a,l.o,l.nt].map(e2).join(",")).join("\n");
+  const ok=()=>log(`CSV de ${ls.length} funciones copiado al portapapeles`);
+  try{navigator.clipboard.writeText(txt).then(ok,()=>falla())}catch(err){falla()}
+  function falla(){const ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;left:0;top:0;width:60%;height:40%;z-index:9";document.body.appendChild(ta);ta.select();
+    log("Selección lista: copia con Ctrl+C y haz clic fuera para cerrar");ta.addEventListener("blur",()=>ta.remove())}};
+$("appbtn").onclick=()=>{const b=$("back"),v=b.hidden;b.hidden=!v;$("appbtn").setAttribute("aria-pressed",v);
+  if(v)b.innerHTML=`<h2>Datamine MCP · fuentes del tablero</h2>
+   <p>Cada celda es una fila de <code>datamine-mcp/server/recetas/funciones.json</code>. El mapa lo arma <code>tools/generar_mapa.py</code> desde el inventario de Studio RM 1.3.36 y nunca baja un estado; los desgloses del loop lo cambian solo con <code>tools/marcar.py</code>.</p>
+   <ul>${DATA.fuentes.map(f=>`<li>${md(f)}</li>`).join("")}</ul>
+   <p>Generado ${esc(DATA.generado)}. Este tablero se regenera con <code>.venv\\Scripts\\python.exe tools\\generar_tablero.py</code>.</p>
+   <p><button class="sm" id="cerrar">Volver</button></p>`;const c=$("cerrar");if(c)c.onclick=()=>$("appbtn").click()};
+// Enganche para el modo en vivo: quien muestre el tablero mientras corre el MCP llama mapaMCP.usar("proceso:ESTIMA")
+window.mapaMCP={usar(x){const l=all.find(f=>f.id===x||f.n===x);viva=l?l.i:null;if(l){elige(l.i);log("En uso: "+l.n)}return !!l},soltar(){viva=null;pinta()}};
+try{const v=localStorage.getItem("dm-vista");if(v&&v!=="mapa"){const b=document.querySelector(`.tab[data-v="${v}"]`);if(b)b.click()}}catch(e){}
+{const c=cnt(all);log(`Listo. ${all.length} funciones en ${T.length} tópicos: ${c.b+c.g} registradas, ${c.y} definidas, ${c.r} planeadas, ${c.x} descartadas.`)}
+pinta();
+</script>
