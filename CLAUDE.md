@@ -22,7 +22,7 @@ Principio (el mismo del Mineplan MCP): decompilar para descubrir, no para reimpl
 | `KB_Datamine\_ayuda_decompilada\` → `C:\Datos-Rars\datamine-mcp\ayuda` | 42 CHM decompilados (5 378 temas). `StudioRM\Process_Help_XML` (procesos), `Command_Help` (comandos 3D), `Macro_Command_Help`, `MSO`, `Decline_Optimizer`. |
 | `_salidas\` → `C:\Datos-Rars\datamine-mcp\salidas` | `corridas\` (pruebas), `mapa\index.html` y `mapa\_artifact\index.html` (mapa del MCP), `loop\`, `eval\`. |
 | `mapa\` | Mapa del MCP en el esquema neutro `mapa-mcp/1` (el del Mapa MinePlan MCP): `generar.py`, `correr_pruebas.py`, `adaptar_plantilla.py` (plantilla neutra + tema Datamine) y `plantilla.html` (generada, no editar). |
-| `datamine-mcp\server\` | Servidor (aún no existe) y `recetas\`. |
+| `datamine-mcp\server\` | `servidor.py` (MCPServer, 18 tools `dm_*`, registrado en `.mcp.json`), `studio.py` (gestor: hilo COM, vigilante, narración) y `recetas\`. |
 | `scripts\` | `f0_binarios`, `f1_com_api`, `f2_comandos`, `f3_ayuda` (inventario, idempotentes) · `loop_desarrollo.ps1`. |
 | `tools\` | `generar_mapa.py` (fusiona inventario con el mapa; nunca baja estados), `generar_tablero.py`, `pendientes.py`, `marcar.py`. |
 
@@ -40,6 +40,7 @@ Proyecto Ghidra existente: `C:\Datos-Rars\datamine-ghidra\DataDataMine.gpr` (tie
 | `modulo` | MSO (`stopeopt.exe`), Decline Optimizer, Reshaper, UC | Sí / exe |
 | `driver` | Data Source Drivers (Surpac, MineSight, Vulcan, CAD, STL, GDAL…) | Según driver |
 | `nativo`, `net` | Exports de DLL / ensamblados .NET: solo para descubrir | — |
+| ~~`puntero`~~ | **Descartado.** Nunca clics, teclado ni capturas de pantalla (computer-use) sobre Studio RM | — |
 
 Estados del mapa: **registrado** (tool + prueba automática) · **validado** (probado a mano contra Datamine) · **definido** (vía y firma conocidas) · **planeado** (existe, vía por descubrir) · **descartado** (razón técnica comprobada).
 
@@ -47,7 +48,9 @@ Estados del mapa: **registrado** (tool + prueba automática) · **validado** (pr
 
 - **Todo vía Datamine.** Un cálculo propio solo vale como comprobación dentro de una prueba.
 - Solo lectura sobre proyectos y tablas por defecto; escribir en copias bajo `_salidas\`.
-- No abrir Studio RM ni mandarle comandos sin que el usuario lo pida en el momento. Una instancia por sesión, reutilizada.
+- **Sin puntero, nunca.** Prohibido computer-use (clics, teclado, capturas, abrir apps) para Studio RM: corta el trabajo del usuario y, si no está activo, el MCP se cae. Lo que pide diálogo o clic se resuelve como ingreso automático (parámetros, `XMLCommand`, script grabado, proceso equivalente) o queda **bloqueado** en el mapa con su razón. Plan: `docs\PLAN_MCP_VIVO.md`.
+- No abrir Studio RM ni mandarle comandos sin que el usuario lo pida en el momento. `Dispatch` se engancha a la instancia abierta; una por sesión, visible y reutilizada.
+- **Prueba en vivo = experiencia de usuario completa** (`docs\PRUEBAS_EN_VIVO.md`): Command y Output visibles, cada paso narrado en Output, construcción tramo a tramo, cámara que acerca, rota y encuadra (`tools\camara.py`), órbita y resumen final. Ejemplo: `tools\mostrar_caso.py` + `tools\vivo_ruta.py`.
 - Comando o método COM nuevo: probarlo aislado primero (un mal `ParseCommand` puede dejar Studio RM esperando un clic).
 - Ejecutables de Datamine que abran ventana: nunca desde bash; lanzar oculto.
 - No compilar DLL ni usar `Add-Type` con C# (antivirus administrado). No cargar DLL de Datamine en procesos de Datamine.

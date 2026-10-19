@@ -9,8 +9,9 @@ Bloques A–E: geología y recursos (para cuando haya datos reales). F–G: el c
 
 | Tarea | Qué | Vía Datamine | Canal | Tools | Estado |
 |---|---|---|---|---|---|
-| A01 | Leer y escribir tablas `.dm` sin Studio RM | `DmFile.DmTable`, `DmSchema` | archivo | `test_dmfile.py` (vía validada, sin tool aún) | definido |
-| A02 | Abrir o crear un proyecto `.rmproj` | `DmApplication` / `DmProject` | com | | falta |
+| A01 | Leer y escribir tablas `.dm` sin Studio RM | `DmFile.DmTable`, `DmSchema` | archivo | `dm_tabla_leer` `dm_tabla_escribir` `test_dmfile.py` `test_servidor.py` | consola |
+| A02 | Abrir o crear un proyecto `.rmproj`, con Studio RM visible y sin puntero (gestor de instancia, plan V2) | `IDmApplication.CreateProject`, `IDmApplication.OpenProject`, `IDmApplication.Visible`, `IDmApplication.Left`, `IDmProject.AddFile` (IDL de la ayuda) | com | `dm_conectar` `dm_proyecto_crear` `dm_proyecto_abrir` `dm_proyecto_agregar` `live_servidor.py` | vivo |
+| A05 | Superficie COM completa desde los IDL de la ayuda (plan V1) | `extraer_idl` → `_inventario\com_idl.json` | com | `extraer_idl` `test_com_idl.py` | consola |
 | A03 | Importar CSV o texto a `.dm` | `INPFIL`, driver TEXT | proceso / driver | | falta |
 | A04 | Listar campos, rangos y registros | `DDLIST`, `LIST`, `STATS` | proceso | | falta |
 
@@ -59,6 +60,10 @@ Bloques A–E: geología y recursos (para cuando haya datos reales). F–G: el c
 | F04 | Tajeos con Mineable Shape Optimizer | MSO (`Bin\stopeopt.exe`) | modulo | | falta |
 | F05 | Rampa óptima entre accesos | Decline Optimizer | modulo | | falta |
 | F06 | Tonelaje y ley de las labores contra el modelo | `drive-evaluation-switch` definido; `evaluate-wireframe` (diálogo); `TABRES` | comando / proceso | | falta |
+| F07 | Red y rutas de Scooplab como tablas `.dm` (ejes, curvas, nodos, segmentos, ruta; trazo de diseño) | `DmFile` | archivo | `scooplab_a_dm` `test_scooplab_red.py` | consola |
+| F08 | Sólidos de las labores del caso (4×4, 3×3.7, 3×3) y volumen contra sección × longitud | `extrude-strings`, `link-complete-drive`, `create-ramp-string`; `wireframe-volume` (diálogo); `TRIVOL` | comando / proceso | | falta |
+| F09 | Tiempo por tramo y ciclo de acarreo (regla de velocidad de Scooplab); ruta coloreada por velocidad en la vista 3D | `EXTRA`, `MGSORT`, `ACCMLT`, `STATS`, `JOIN`, `COPY` por macro `XRUN` | proceso / macro | `live_ciclo_scooplab.py` `mostrar_caso` | vivo |
+| F10 | Ciclo de minado del tajo 6675-2 (opcional) | `DmFile`; secuenciador (licencia SCH, sin comprobar) | archivo / modulo | | falta |
 
 ## G · Integración y entrega
 
@@ -67,5 +72,5 @@ Bloques A–E: geología y recursos (para cuando haya datos reales). F–G: el c
 | G01 | Exportar labores a Surpac (`.str`, `.dtm`) | driver SURPAC | driver | | falta |
 | G02 | Exportar la red de labores a Scooplab (`red.json`) | `DmFile` + conversión (comprobación) | archivo | | falta |
 | G03 | Exportar a MinePlan | driver MineSight | driver | | falta |
-| G04 | Plots, vistas y capturas | `create-plot-view`, `PLOT*`, VR | comando / proceso | | falta |
+| G04 | Plots, vistas y capturas | `create-plot-view`, `PLOT*`, VR; vista 3D en vivo: `view-by-three-points`, `zoom-all-extents` | comando / proceso | `dm_vista_cargar` `dm_camara` `dm_captura` `live_servidor.py` | vivo |
 | G05 | Procedimiento reproducible (macro o script grabado) | `XRUN`, `NOXRUN`, grabación de scripts | macro | | falta |

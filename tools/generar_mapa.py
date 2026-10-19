@@ -35,6 +35,15 @@ def fila(id_, canal, nombre, desc, estado, via, origen):
             "origen": origen, "tools": [], "pruebas": [], "nota": ""}
 
 
+def coclase_idl_previo(nombre):
+    ruta = os.path.join(INV, "com_idl.json")
+    if not os.path.exists(ruta):
+        return None
+    if not hasattr(coclase_idl_previo, "cache"):
+        coclase_idl_previo.cache = {c["nombre"]: c for c in json.load(open(ruta, encoding="utf-8"))["coclases"]}
+    return coclase_idl_previo.cache.get(nombre)
+
+
 def desde_inventario():
     filas = []
     # Procesos (Html/commands/*.xml): firma completa conocida -> definido.
@@ -71,6 +80,13 @@ def desde_inventario():
             ui = corto.lower().endswith(".ocx")
             metodos = [m for m in t["miembros"] if "clase" in m]
             if t.get("error") or not metodos or ui:
+                c_idl = coclase_idl_previo(t["nombre"])
+                if c_idl and not ui:
+                    defecto = next((x["nombre"] for x in c_idl["interfaces"] if x["default"] and not x["source"]), "")
+                    filas.append(fila(f"com:{corto}:{t['nombre']}", "com", t["nombre"], c_idl["helpstring"] or t.get("ayuda") or lib,
+                                      "definido", f"COM coclase {t['nombre']} (interfaz {defecto}: miembros en com:{defecto}.*)",
+                                      f"{corto} · ayuda IDL {c_idl['idl']}.idl"))
+                    continue
                 filas.append(fila(f"com:{corto}:{t['nombre']}", "com", t["nombre"], t.get("ayuda") or lib, "planeado",
                                   f"COM {lib}" + (" (control de interfaz)" if ui else " (miembros por leer)"), corto))
                 continue
@@ -80,6 +96,19 @@ def desde_inventario():
                 filas.append(fila(f"{canal}:{t['nombre']}.{m['nombre']}" + (f"[{m['clase']}]" if m["clase"] in ("put", "putref") else ""),
                                   canal, f"{t['nombre']}.{m['nombre']}", m.get("ayuda"), "definido",
                                   f"COM {t['nombre']}.{m['nombre']}({ps}) -> {m['retorno']}", corto))
+    # COM desde los IDL de la ayuda (tools/extraer_idl.py): cubre la typelib SYS_WIN32 de StudioRM.exe, ilegible desde x64.
+    ruta_idl = os.path.join(INV, "com_idl.json")
+    idl = json.load(open(ruta_idl, encoding="utf-8")) if os.path.exists(ruta_idl) else {"interfaces": [], "coclases": []}
+    for i in idl["interfaces"]:
+        canal = "archivo" if i["idl"] == "DmFile" else "com"
+        for m in i["miembros"]:
+            if m.get("restricted"):
+                continue
+            ps = ", ".join("%s %s" % (p["tipo"], p["nombre"]) for p in m["params"])
+            suf = {"propput": "[put]", "propputref": "[putref]"}.get(m["clase"], "")
+            filas.append(fila(f"{canal}:{i['nombre']}.{m['nombre']}{suf}", canal, f"{i['nombre']}.{m['nombre']}",
+                              m["helpstring"] or m["clase"], "definido", f"COM {i['nombre']}.{m['nombre']}({ps}) -> {m['retorno']}",
+                              f"ayuda IDL {i['idl']}.idl"))
     # Tabla oficial de comandos (scripts\f4): comandos y procesos sin ayuda propia + miembros COM citados por scripting.
     ruta_tabla = os.path.join(INV, "tabla_comandos.json")
     tabla = json.load(open(ruta_tabla, encoding="utf-8")) if os.path.exists(ruta_tabla) else []
@@ -139,7 +168,7 @@ def main():
         v = viejo.get(f["id"])
         if v:
             for k in ("tools", "pruebas", "nota", "via", "desc", "origen"):  # lo que agregó un desglose no se pierde
-                if v.get(k):
+                if v.get(k) and not (k in ("via", "desc", "origen") and "(miembros por leer)" in v.get("via", "")):
                     f[k] = v[k]
             if ORDEN.get(v.get("estado"), 0) >= ORDEN[f["estado"]] or v.get("estado") == "descartado":
                 f["estado"] = v["estado"]

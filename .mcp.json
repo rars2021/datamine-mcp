@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "datamine": {
+      "command": "C:\\Dev-Rars\\softmin\\datamine-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-B", "C:\\Dev-Rars\\softmin\\datamine-mcp\\datamine-mcp\\server\\servidor.py"]
+    },
     "rea": {
       "command": "node",
       "args": ["C:\\Users\\AndreRamirez\\AppData\\Roaming\\npm\\node_modules\\rea-agents\\scripts\\rea.mjs", "--mcp"],

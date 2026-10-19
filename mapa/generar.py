@@ -337,6 +337,37 @@ def git():
             "ultimos": [l for l in g("log", "-8", "--format=%h|%cd|%s", "--date=format:%Y-%m-%d %H:%M").splitlines() if l]}
 
 
+def numeros_ciclos(informes):
+    """Caso Scooplab: ciclo de acarreo por caso (tesis, Excel, Scooplab, Datamine) en los informes de F07 y F09."""
+    p = SAL / "ciclos" / "scooplab_dorado.json"
+    if not p.exists():
+        return
+    dor = json.loads(leer(p))
+    dm = {}
+    proyectos = sorted((SAL / "ciclos").glob("proyecto_*/ciclos.dm"))
+    if proyectos:
+        sys.path.insert(0, str(TESTS))
+        import _dm_formato as F
+        r = F.leer(str(proyectos[-1]))
+        nom = [c["nombre"] for c in r["campos"]]
+        for f in r["filas"]:
+            x = dict(zip(nom, f))
+            dm[(int(x["CASO"]), int(x["EQUIPO"]))] = x["CICLO"]
+    filas = []
+    for n, e in sorted(dor["equipos"].items(), key=lambda kv: not kv[1]["seleccionado"]):
+        for i, c in enumerate(dor["casos"], 1):
+            r = e["casos"][c["id"]]
+            d = dm.get((i, int(n)))
+            filas.append({"prueba": "%s · %s" % (e["modelo"], c["id"]),
+                          "texto": "ciclo min: tesis %.1f · Excel %.2f · Scooplab %.3f · Datamine %s | ida %.2f m, vuelta %.2f m, desnivel %+.2f m" % (
+                              dor["tesis"]["ciclo_min"], dor["excel"]["ciclo_min"], r["ciclo"], "%.3f" % d if d is not None else "pendiente (F09, Studio RM)",
+                              r["d_acarreo"], r["d_retorno"], r["desnivel"])})
+    for inf in informes:
+        if inf["id"] in ("F07", "F09"):
+            inf["numeros"] = filas + inf["numeros"]
+            inf["validado_contra"] = "motor de Scooplab (_salidas/ciclos/scooplab_dorado.json); tesis PDF 72-73; Excel B34. Trazos de diseño, no topografía."
+
+
 def armar():
     fs = json.loads(leer(MAPA))
     grupos, funciones = armar_funciones(fs)
@@ -400,6 +431,8 @@ def armar():
                                                   "resultado": c.get("resultado"), "mcp": c.get("mcp", {})} for c in corr],
             "pruebas": t["pruebas"], "tools": t["tools"], "motor": t["motor"], "capturas": [], "conclusion": "",
             "autor": "mapa/generar.py (desde FLUJO.md y el mapa; sin redactar)", "redactado": False})
+
+    numeros_ciclos(informes)
 
     cnt = {}
     for f in funciones:

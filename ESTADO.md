@@ -1,18 +1,17 @@
 # Estado — 18-10-2026
 
-**Fase:** estudio y trazabilidad (F0). Servidor MCP aún no existe.
-**Mapa de funciones:** **57 validadas** (DmFile) · **685 definidas** · 1 030 planeadas · 0 registradas, de 1 772 vivas (3,2 % en verde).
-**Pruebas** (`mapa\correr_pruebas.py`): `test_catalogo.py` 9/9, `test_inventario.py` 7/7, `test_dmfile.py` 19/19 (DmTable y DmTableADO contra `tests\_dm_formato.py`: 7 tablas de tutorial, 19 499 filas, 189 853 celdas, 0 diferencias; escritura releída). Subida por `tools\subir_por_prueba.py`.
-**Sin interfaz no sirven:** ScriptHelper (abre diálogo) y `DSDIE3.Convert` (espera licencia). Procesos y comandos piden Studio RM abierto.
-**Último ciclo del loop:** 60 comandos de los bloques F y C desglosados: 14 definidos (conmutadores y `set-design-parameter`), 33 con diálogo, 13 con clics; procesos afines `LINK3D`, `LINKPE`, `TRIVAL`, `TRIFIL`, `WIREFILL`.
+**Fase:** servidor MCP en marcha (`docs\PLAN_MCP_VIVO.md`): V0-V3 hechas; sigue V4 (comandos con diálogo, F2 sólidos).
+**Servidor:** `datamine-mcp\server\servidor.py` (MCPServer, 18 tools `dm_*`, en `.mcp.json`). Gestor `studio.py`: se engancha a la instancia abierta con `Dispatch`; un hilo COM, una llamada a la vez; vigilante de diálogos; narración en Output.
+**Regla:** nunca computer-use. En vivo = experiencia completa (`docs\PRUEBAS_EN_VIVO.md`).
+**Mapa:** 3 639 funciones; 54 registradas (tool + prueba), 41 validadas; 2 148 COM definidas desde el IDL.
+**Pruebas:** consola: `test_catalogo` 9, `test_com_idl` 8, `test_dmfile` 19, `test_inventario` 7, `test_scooplab_red` 26, `test_servidor` 11 (todas OK). Vivo (`--vivo`): `live_ciclo_scooplab` 5/5, `live_servidor` 11/11.
+**Caso Scooplab:** ciclo por Datamine (y por las tools) = Scooplab en 4 casos × 2 equipos. Ruta construida en vivo con cámara. Informe: `_salidas\ciclos\informe_ciclo_acarreo.pdf`.
 
 ## Siguientes 3
-1. **`ParseCommand` frente a `ExecuteCommand`.** La ayuda de `drive-evaluation-switch` usa `oDmsApplication.ExecuteCommand`, la de `create-shells` `oDmApp.ParseCommand`; las 14 definidas dicen `ParseCommand`. Aclarar objeto, qué acepta, si bloquea con diálogos y si los comandos de diálogo aceptan respuestas por script; corregir la `via` con `marcar.py`.
-2. Leer los métodos de los 65 tipos COM de `StudioRM.exe` (typelib SYS_WIN32) con OleView.NET o Python de 32 bits; confirmar ahí los dos métodos.
-3. Con permiso del usuario para abrir Studio RM: prueba `live_procesos.py` que corra 5–10 procesos con XML (p. ej. `COPY`, `STATS`, `HOLES3D`, `PROTOM`) por `ParseCommand` sobre copias y compare con `_dm_formato.py`; es la vía para pasar a validado los 323 procesos.
+1. V4 / F2: sólidos de las labores sin clics. Probar `extrude-strings` y `link-*` con respuestas entre comillas, `@point=` y `Clave=Valor;`; volumen con `TRIVOL`.
+2. Tools que faltan: `dm_licencia` (`LockCommandLicense` antes de procesos), `XMLCommand` para procesos desde su XML, `dm_tabla_*` con filtros.
+3. Lector propio `_dm_formato.py`: cabeceras de más de 69 entradas.
 
 ## Fallas abiertas
-- `TYPE_E_CANTLOADLIBRARY` al leer tipos de la typelib de `StudioRM.exe` desde x64.
-- Sin comprobar: licencia activa de Studio RM y de sus módulos.
-- `set-design-parameter`: la ayuda no dice cómo pasar el valor en la misma línea.
-- Vía de las 14 `comando` definidas sin confirmar (siguiente 1).
+- Página de inicio: "Error de script" (XMLHTTP) al cargarse; el vigilante lo cierra. Cambiar `Options.DefaultStartPage` lo evitaría (decisión del usuario).
+- Origen sin aclarar del aviso "set-attribute-annotation is now obsolete" (apareció con `xrun mcp_mcp.mac MCP`; con nombres de ≤ 8 letras no volvió).

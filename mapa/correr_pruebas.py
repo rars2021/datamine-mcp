@@ -6,6 +6,7 @@ Uso:
   .venv\\Scripts\\python.exe mapa\\correr_pruebas.py                 # todas las test_*.py
   .venv\\Scripts\\python.exe mapa\\correr_pruebas.py test_catalogo.py
   .venv\\Scripts\\python.exe mapa\\correr_pruebas.py --tope 600        # segundos por prueba (por defecto 900)
+  .venv\\Scripts\\python.exe mapa\\correr_pruebas.py --vivo live_x.py   # una prueba viva (Studio RM; con permiso)
 """
 import argparse
 import datetime as dt
@@ -45,9 +46,9 @@ def analizar(salida, codigo):
     return {"ok": ok[:80], "falla": falla[:40], "resultado": ("TOPE" if codigo == "tope" else "FALLA") if mala else "OK"}
 
 
-def correr(nombre, tope):
+def correr(nombre, tope, vivo=False):
     ruta = TESTS / nombre
-    if nombre.startswith("live_"):
+    if nombre.startswith("live_") and not vivo:
         return {"prueba": nombre, "omitida": "abre Studio RM: no se corre sin pedido del usuario"}
     if not ruta.exists():
         return {"prueba": nombre, "omitida": "no existe en datamine-mcp\\tests"}
@@ -69,12 +70,13 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("pruebas", nargs="*")
     a.add_argument("--tope", type=int, default=900)
+    a.add_argument("--vivo", action="store_true", help="permite live_* nombradas (abren Studio RM: solo con permiso del usuario)")
     o = a.parse_args()
     CORRIDAS.mkdir(parents=True, exist_ok=True)
     lista = o.pruebas or sorted(p.name for p in TESTS.glob("test_*.py"))
     malas = 0
     for n in lista:
-        r = correr(n, o.tope)
+        r = correr(n, o.tope, o.vivo and n in o.pruebas)
         (CORRIDAS / (n[:-3] + ".json")).write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         print("%s %-28s %s %s s  (%d OK / %d FALLA)" % (time.strftime("%H:%M:%S"), n, r.get("resultado") or r.get("omitida"),
                                                      r.get("segundos", ""), len(r.get("ok", [])), len(r.get("falla", []))), flush=True)
