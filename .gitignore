@@ -1,7 +1,7 @@
 # Entorno
 .venv/
 
-# Datos y salidas fuera del repo (junctions a C:\Datos\datamine-mcp)
+# Datos y salidas fuera del repo (junctions a C:\Datos-Rars\datamine-mcp)
 _decomp
 _decomp/
 _salidas

@@ -11,8 +11,8 @@ Fuentes, en este orden (la más barata primero):
 1. `KB_Datamine\HECHOS.md` y `00_INDICE.md`; `_inventario\` (grep).
 2. Ayuda decompilada `KB_Datamine\_ayuda_decompilada\` (grep, leer solo el tema). Los tutoriales de scripting y macros traen ejemplos de `ParseCommand`.
 3. Archivos de Studio RM legibles: `Html\commands\*.xml`, `Html\scripting\`, `Macros\*.mac`, `Menus\*.mac` (macros de sistema que llaman procesos con todos sus parámetros).
-4. .NET: MCP `rea` (`inspect_managed_*`: metadatos y CIL); si hace falta C#, ILSpy en `C:\Datos\ghidra\tools\ILSpy` con salida a `_decomp\dotnet\`.
-5. Nativos: MCP `rea` con Ghidra (`C:\Datos\datamine-ghidra\DataDataMine.gpr` ya tiene `StudioRM.exe`). Una sesión por binario. Para COM: buscar la tabla de dispatch del objeto (nombres de método como cadenas cerca de los DISPID).
+4. .NET: MCP `rea` (`inspect_managed_*`: metadatos y CIL); si hace falta C#, ILSpy en `C:\Datos-Rars\ghidra\tools\ILSpy` con salida a `_decomp\dotnet\`.
+5. Nativos: MCP `rea` con Ghidra (`C:\Datos-Rars\datamine-ghidra\DataDataMine.gpr` ya tiene `StudioRM.exe`). Una sesión por binario. Para COM: buscar la tabla de dispatch del objeto (nombres de método como cadenas cerca de los DISPID).
 
 Reglas:
 - Solo lectura: no editas el repo, no abres Studio RM, no cargas DLL de Datamine en procesos de Datamine.

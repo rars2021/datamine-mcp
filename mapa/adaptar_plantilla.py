@@ -1,6 +1,6 @@
 """Copia la plantilla neutra del mapa (esquema mapa-mcp/1, hecha para el MCP de MinePlan) y la adapta a Datamine.
 
-Origen: C:\\SoftminSME\\Mapa Mineplan MCP\\plantilla.html (solo se lee). Resultado: mapa\\plantilla.html, que se versiona.
+Origen: C:\\Dev-Rars\\softmin\\mapa-mineplan-mcp\\plantilla.html (solo se lee). Resultado: mapa\\plantilla.html, que se versiona.
 Cambios: (1) textos que nombran MS3D o M122MF pasan a Studio RM; (2) tema Datamine encima de los tokens de la plantilla
 (cinta azul de Office 2010 en claro y negra en oscuro, como los estilos BCGP que trae Studio RM; acento rojo anaranjado;
 otras fuentes); (3) el fondo del visor dibuja una planta subterránea (vetas, niveles y una rampa) en vez de curvas de nivel.
@@ -12,7 +12,7 @@ import os
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-ORIGEN = sys.argv[1] if len(sys.argv) > 1 else r"C:\SoftminSME\Mapa Mineplan MCP\plantilla.html"
+ORIGEN = sys.argv[1] if len(sys.argv) > 1 else r"C:\Dev-Rars\softmin\mapa-mineplan-mcp\plantilla.html"
 DESTINO = os.path.join(AQUI, "plantilla.html")
 
 TEXTOS = [  # (texto de la plantilla, texto para Datamine); cada uno debe aparecer al menos una vez

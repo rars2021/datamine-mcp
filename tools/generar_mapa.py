@@ -18,7 +18,7 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INV = os.path.join(RAIZ, "_inventario")
 MAPA = os.path.join(RAIZ, "datamine-mcp", "server", "recetas", "funciones.json")
-AYUDA = r"C:\Datos\datamine-mcp\ayuda\StudioRM"
+AYUDA = r"C:\Datos-Rars\datamine-mcp\ayuda\StudioRM"
 ORDEN = {"descartado": 0, "planeado": 1, "definido": 2, "validado": 3, "registrado": 4}
 MODULOS = {
     "MSO": ("Mineable Shape Optimizer v3 (tajeos)", "Bin\\stopeopt.exe · Bin\\MSO3\\MsoCore.dll · DmMineableShapeOptimizerX.dll"),

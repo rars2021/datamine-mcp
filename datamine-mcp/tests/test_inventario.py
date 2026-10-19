@@ -39,7 +39,7 @@ legibles = [t for t in com if "tipos" in t and any(x.get("miembros") for x in t[
 check(len(com) >= 8 and len(legibles) >= 7, "typelibs de Datamine: %d registradas, %d con miembros legibles" % (len(com), len(legibles)))
 rm = next((t for t in com if "Studio RM" in t["typelib"]), None)
 check(rm is not None and len(rm.get("tipos", [])) == 65, "typelib de StudioRM.exe: %s tipos (métodos por leer: SYS_WIN32)" % (len(rm.get("tipos", [])) if rm else "sin"))
-ayuda = r"C:\Datos\datamine-mcp\ayuda"
+ayuda = r"C:\Datos-Rars\datamine-mcp\ayuda"
 chm = [d for d in glob.glob(os.path.join(ayuda, "*")) if os.path.isdir(d) and not d.endswith("_chm") and os.listdir(d)]
 check(len(chm) >= 40, "ayudas decompiladas: %d carpetas con contenido en %s" % (len(chm), ayuda))
 check(os.path.isdir(os.path.join(ayuda, "StudioRM", "Command_Help")), "ayuda de comandos 3D presente (StudioRM\\Command_Help)")

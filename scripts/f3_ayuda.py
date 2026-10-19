@@ -1,6 +1,6 @@
 """F3 · Decompila las ayudas CHM de Datamine (hh.exe -decompile) e indexa sus temas.
 
-Salida: C:\\Datos\\datamine-mcp\\ayuda\\<chm>\\...   y   _inventario/ayuda_temas.csv (chm, archivo, título, palabras)
+Salida: C:\\Datos-Rars\\datamine-mcp\\ayuda\\<chm>\\...   y   _inventario/ayuda_temas.csv (chm, archivo, título, palabras)
 Uso:    .venv\\Scripts\\python.exe scripts\\f3_ayuda.py
 """
 import csv
@@ -14,7 +14,7 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INV = os.path.join(RAIZ, "_inventario")
-DEST = r"C:\Datos\datamine-mcp\ayuda"
+DEST = r"C:\Datos-Rars\datamine-mcp\ayuda"
 FUENTES = [r"C:\Program Files\Datamine\StudioRM\**\*.chm", r"C:\Program Files\Datamine\Data Source Drivers\**\*.chm",
            r"C:\Program Files (x86)\Datamine\Data Converter\*.chm", r"C:\Program Files (x86)\Datamine\Table Editor\*.chm"]
 
