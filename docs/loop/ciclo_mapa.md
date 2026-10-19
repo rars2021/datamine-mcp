@@ -7,6 +7,7 @@ El mapa es `datamine-mcp\server\recetas\funciones.json` (estados registrado / va
    a. **Mapa consistente.** Si `tools\generar_mapa.py` falla o cambia conteos sin razón, arréglalo primero.
    b. **Un grupo `planeado` que alimenta `FLUJO.md`** (primero `comando` de los bloques F y C: `create-ramp-string`, `extrude-strings`, `link-*`, `wireframe-*`, `evaluate-*`; luego `modulo:MSO` y `modulo:Decline_Optimizer`): `datamine-desglosador` con ese grupo (≤ 60 filas).
    c. **Una vía bloqueada** (p. ej. métodos COM de `DmApplication` por la typelib SYS_WIN32, o si un comando corre sin clics): `datamine-investigador` con una pregunta concreta; la ficha va a `KB_Datamine` (nota nueva + fila en `00_INDICE.md`, o una línea en `HECHOS.md`) y las filas afectadas se actualizan con `marcar.py`.
+   c2. **Validar definidas** sin abrir Studio RM: una prueba `test_*.py` que compare la función con otro cálculo de Datamine o con `tests\_dm_formato.py`, líneas `OK [ids] texto`; con la corrida en verde, `tools\subir_por_prueba.py <prueba>`. Primero las de `archivo:` que quedan definidas; nada que abra diálogos sin proceso aparte y tope de tiempo.
    d. **Binarios y .NET** (`nativo:*`, `net:*`): `datamine-investigador` lista clases/exports con REA y `datamine-desglosador` agrega una fila por función real con su RVA o tipo.
    Las pruebas que necesitan Studio RM abierto quedan fuera: el loop no abre Studio RM.
 3. Verificación con `datamine-verificador`.

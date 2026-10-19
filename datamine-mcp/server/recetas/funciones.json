@@ -15544,12 +15544,14 @@
   "canal": "archivo",
   "nombre": "IDmSchema.GetFieldDefault",
   "desc": "method GetFieldDefault",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.GetFieldDefault(lIndex) -> VARIANT",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): COMPS5.dm: 3722 filas x 18 campos, nombres, tipos, implícitos, tamaños, defaults y descripción = lector."
  },
  {
   "id": "archivo:IDmSchema.SetFieldDefault",
@@ -15616,12 +15618,14 @@
   "canal": "archivo",
   "nombre": "IDmSchema.FieldCount",
   "desc": "property FieldCount",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.FieldCount() -> long",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): COMPS5.dm: 3722 filas x 18 campos, nombres, tipos, implícitos, tamaños, defaults y descripción = lector."
  },
  {
   "id": "archivo:IDmSchema.FieldCount[put]",
@@ -15640,12 +15644,14 @@
   "canal": "archivo",
   "nombre": "IDmSchema.GetFieldName",
   "desc": "method GetFieldName",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.GetFieldName(lIndex) -> BSTR",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): COMPS5.dm: 3722 filas x 18 campos, nombres, tipos, implícitos, tamaños, defaults y descripción = lector."
  },
  {
   "id": "archivo:IDmSchema.SetFieldName",
@@ -15664,12 +15670,14 @@
   "canal": "archivo",
   "nombre": "IDmSchema.GetFieldType",
   "desc": "method GetFieldType",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.GetFieldType(lIndex) -> DmColumnType",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): COMPS5.dm: 3722 filas x 18 campos, nombres, tipos, implícitos, tamaños, defaults y descripción = lector."
  },
  {
   "id": "archivo:IDmSchema.SetFieldType",
@@ -15688,36 +15696,42 @@
   "canal": "archivo",
   "nombre": "IDmSchema.GetFieldIndex",
   "desc": "method GetFieldIndex",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.GetFieldIndex(bsName) -> long",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): GetFieldIndex devuelve la posición de cada campo."
  },
  {
   "id": "archivo:IDmSchema.Description",
   "canal": "archivo",
   "nombre": "IDmSchema.Description",
   "desc": "property Description",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.Description() -> BSTR",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): COMPS5.dm: 3722 filas x 18 campos, nombres, tipos, implícitos, tamaños, defaults y descripción = lector."
  },
  {
   "id": "archivo:IDmSchema.Description[put]",
   "canal": "archivo",
   "nombre": "IDmSchema.Description",
   "desc": "property Description",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.Description(p0) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva de 7 filas escrita con DmTable y releída con el lector: campos, implícito, descripción y valores."
  },
  {
   "id": "archivo:IDmSchema.AddColumn",
@@ -15736,12 +15750,14 @@
   "canal": "archivo",
   "nombre": "IDmSchema.GetFieldSize",
   "desc": "method GetFieldSize",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.GetFieldSize(lIndex) -> long",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): COMPS5.dm: 3722 filas x 18 campos, nombres, tipos, implícitos, tamaños, defaults y descripción = lector."
  },
  {
   "id": "archivo:IDmSchema.SetFieldSize",
@@ -15760,24 +15776,28 @@
   "canal": "archivo",
   "nombre": "IDmSchema.AddStringColumn",
   "desc": "method AddStringColumn",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.AddStringColumn(bsName, length, bsDefault, bImplicit) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): ,archivo:IDmSchema.DoublePrecision[put],archivo:IDmTable.Create,archivo:IDmTable.AddRow,archivo:IDmTable.SetColumn,archivo:IDmTable.SetColum."
  },
  {
   "id": "archivo:IDmSchema.AddNumericColumn",
   "canal": "archivo",
   "nombre": "IDmSchema.AddNumericColumn",
   "desc": "method AddNumericColumn",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.AddNumericColumn(bsName, dDefault, bImplicit) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): ,archivo:IDmSchema.DoublePrecision[put],archivo:IDmTable.Create,archivo:IDmTable.AddRow,archivo:IDmTable.SetColumn,archivo:IDmTable.SetColum."
  },
  {
   "id": "archivo:IDmSchema.DoublePrecisionFlag",
@@ -15868,12 +15888,14 @@
   "canal": "archivo",
   "nombre": "IDmSchema.IsFieldImplicit",
   "desc": "method IsFieldImplicit",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.IsFieldImplicit(lIndex) -> bool",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): COMPS5.dm: 3722 filas x 18 campos, nombres, tipos, implícitos, tamaños, defaults y descripción = lector."
  },
  {
   "id": "archivo:IDmSchema.GetFieldSizeChars",
@@ -15892,12 +15914,14 @@
   "canal": "archivo",
   "nombre": "IDmSchema.SpecialValueAbsent",
   "desc": "property SpecialValueAbsent",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.SpecialValueAbsent() -> VARIANT",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): valor ausente -1.0000000150474662e+30 = default guardado en 56 campos de los archivos."
  },
  {
   "id": "archivo:IDmSchema.SpecialValueTrace",
@@ -15952,36 +15976,42 @@
   "canal": "archivo",
   "nombre": "IDmSchema.DoublePrecision",
   "desc": "property DoublePrecision",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.DoublePrecision() -> bool",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): GetSchemaAsXML: campos, tipos y precisión = lector en 7 de 7."
  },
  {
   "id": "archivo:IDmSchema.DoublePrecision[put]",
   "canal": "archivo",
   "nombre": "IDmSchema.DoublePrecision",
   "desc": "property DoublePrecision",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.DoublePrecision(p0) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva de 7 filas escrita con DmTable y releída con el lector: campos, implícito, descripción y valores."
  },
  {
   "id": "archivo:IDmSchema.GetSchemaAsXML",
   "canal": "archivo",
   "nombre": "IDmSchema.GetSchemaAsXML",
   "desc": "method GetSchemaAsXML",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmSchema.GetSchemaAsXML() -> BSTR",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): GetSchemaAsXML: campos, tipos y precisión = lector en 7 de 7."
  },
  {
   "id": "archivo:IDmSchema.SetSchemaUsingXML",
@@ -16012,84 +16042,98 @@
   "canal": "archivo",
   "nombre": "IDmTable.GetColumnAsDouble",
   "desc": "method GetColumnAsDouble",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetColumnAsDouble(lIndex) -> double",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): 180950 celdas numéricas como double y float, 8903 de texto como string = lector (diferencias 0)."
  },
  {
   "id": "archivo:IDmTable.GetColumnAsFloat",
   "canal": "archivo",
   "nombre": "IDmTable.GetColumnAsFloat",
   "desc": "method GetColumnAsFloat",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetColumnAsFloat(lIndex) -> float",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): 180950 celdas numéricas como double y float, 8903 de texto como string = lector (diferencias 0)."
  },
  {
   "id": "archivo:IDmTable.GetColumnAsString",
   "canal": "archivo",
   "nombre": "IDmTable.GetColumnAsString",
   "desc": "method GetColumnAsString",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetColumnAsString(lIndex) -> BSTR",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): 180950 celdas numéricas como double y float, 8903 de texto como string = lector (diferencias 0)."
  },
  {
   "id": "archivo:IDmTable.GetRowCount",
   "canal": "archivo",
   "nombre": "IDmTable.GetRowCount",
   "desc": "method GetRowCount",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetRowCount() -> long",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): COMPS5.dm: 3722 filas x 18 campos, nombres, tipos, implícitos, tamaños, defaults y descripción = lector."
  },
  {
   "id": "archivo:IDmTable.GetNextRow",
   "canal": "archivo",
   "nombre": "IDmTable.GetNextRow",
   "desc": "method GetNextRow",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetNextRow() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): 19499 filas, 189853 celdas leídas con DmTable = lector propio (diferencias 0)."
  },
  {
   "id": "archivo:IDmTable.GetColumn",
   "canal": "archivo",
   "nombre": "IDmTable.GetColumn",
   "desc": "method GetColumn",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetColumn(lIndex) -> VARIANT",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): 19499 filas, 189853 celdas leídas con DmTable = lector propio (diferencias 0)."
  },
  {
   "id": "archivo:IDmTable.Schema",
   "canal": "archivo",
   "nombre": "IDmTable.Schema",
   "desc": "property Schema",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.Schema() -> IDmSchema*",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): COMPS5.dm: 3722 filas x 18 campos, nombres, tipos, implícitos, tamaños, defaults y descripción = lector."
  },
  {
   "id": "archivo:IDmTable.Schema[put]",
@@ -16132,180 +16176,210 @@
   "canal": "archivo",
   "nombre": "IDmTable.AddRow",
   "desc": "method AddRow",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.AddRow() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva de 7 filas escrita con DmTable y releída con el lector: campos, implícito, descripción y valores."
  },
  {
   "id": "archivo:IDmTable.SetColumn",
   "canal": "archivo",
   "nombre": "IDmTable.SetColumn",
   "desc": "method SetColumn",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.SetColumn(lIndex, newVal) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva de 7 filas escrita con DmTable y releída con el lector: campos, implícito, descripción y valores."
  },
  {
   "id": "archivo:IDmTable.SetColumnDouble",
   "canal": "archivo",
   "nombre": "IDmTable.SetColumnDouble",
   "desc": "method SetColumnDouble",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.SetColumnDouble(lIndex, dVal) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva de 7 filas escrita con DmTable y releída con el lector: campos, implícito, descripción y valores."
  },
  {
   "id": "archivo:IDmTable.SetColumnFloat",
   "canal": "archivo",
   "nombre": "IDmTable.SetColumnFloat",
   "desc": "method SetColumnFloat",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.SetColumnFloat(lIndex, fVal) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva de 7 filas escrita con DmTable y releída con el lector: campos, implícito, descripción y valores."
  },
  {
   "id": "archivo:IDmTable.SetColumnString",
   "canal": "archivo",
   "nombre": "IDmTable.SetColumnString",
   "desc": "method SetColumnString",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.SetColumnString(lIndex, bsVal) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva de 7 filas escrita con DmTable y releída con el lector: campos, implícito, descripción y valores."
  },
  {
   "id": "archivo:IDmTable.GetFirstRow",
   "canal": "archivo",
   "nombre": "IDmTable.GetFirstRow",
   "desc": "method GetFirstRow",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetFirstRow() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): 19499 filas, 189853 celdas leídas con DmTable = lector propio (diferencias 0)."
  },
  {
   "id": "archivo:IDmTable.GetCurrentRow",
   "canal": "archivo",
   "nombre": "IDmTable.GetCurrentRow",
   "desc": "method GetCurrentRow",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetCurrentRow() -> long",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): navegación (última, anterior, fila k, primera; BOF/EOF) correcta en 7 de 7 tablas."
  },
  {
   "id": "archivo:IDmTable.GetPreviousRow",
   "canal": "archivo",
   "nombre": "IDmTable.GetPreviousRow",
   "desc": "method GetPreviousRow",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetPreviousRow() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): navegación (última, anterior, fila k, primera; BOF/EOF) correcta en 7 de 7 tablas."
  },
  {
   "id": "archivo:IDmTable.GetLastRow",
   "canal": "archivo",
   "nombre": "IDmTable.GetLastRow",
   "desc": "method GetLastRow",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetLastRow() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): navegación (última, anterior, fila k, primera; BOF/EOF) correcta en 7 de 7 tablas."
  },
  {
   "id": "archivo:IDmTable.GetRowAt",
   "canal": "archivo",
   "nombre": "IDmTable.GetRowAt",
   "desc": "method GetRowAt",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.GetRowAt(lIndex) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): navegación (última, anterior, fila k, primera; BOF/EOF) correcta en 7 de 7 tablas."
  },
  {
   "id": "archivo:IDmTable.Open",
   "canal": "archivo",
   "nombre": "IDmTable.Open",
   "desc": "method Open",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.Open(filename, ReadOnly) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): 7 tablas de Datamine copiadas a C:\\Dev-Rars\\softmin\\datamine-mcp\\_salidas\\pruebas_dmfile\\20261018_141540."
  },
  {
   "id": "archivo:IDmTable.Close",
   "canal": "archivo",
   "nombre": "IDmTable.Close",
   "desc": "method Close",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.Close() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): 19499 filas, 189853 celdas leídas con DmTable = lector propio (diferencias 0)."
  },
  {
   "id": "archivo:IDmTable.Create",
   "canal": "archivo",
   "nombre": "IDmTable.Create",
   "desc": "method Create",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.Create(bsFilename, tableDefinition) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva de 7 filas escrita con DmTable y releída con el lector: campos, implícito, descripción y valores."
  },
  {
   "id": "archivo:IDmTable.EOF",
   "canal": "archivo",
   "nombre": "IDmTable.EOF",
   "desc": "property EOF",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.EOF() -> bool",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): 19499 filas, 189853 celdas leídas con DmTable = lector propio (diferencias 0)."
  },
  {
   "id": "archivo:IDmTable.BOF",
   "canal": "archivo",
   "nombre": "IDmTable.BOF",
   "desc": "property BOF",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.BOF() -> bool",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): navegación (última, anterior, fila k, primera; BOF/EOF) correcta en 7 de 7 tablas."
  },
  {
   "id": "archivo:IDmTable.ReadDMRecord",
@@ -16329,7 +16403,7 @@
   "origen": "DmFile.dll",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "test_dmfile.py 18-10-2026: DeleteRow lanza 'Clase no registrada' (falta una clase COM que no se instala fuera de Studio RM); queda definido."
  },
  {
   "id": "archivo:IDmTable.SetFilteredIn",
@@ -16413,7 +16487,7 @@
   "origen": "DmFile.dll",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "test 18-10-2026: en lectura devuelve el valor de la fila actual, no el mínimo de la columna; uso por confirmar."
  },
  {
   "id": "archivo:IDmTable.GetColumnMax",
@@ -16425,19 +16499,21 @@
   "origen": "DmFile.dll",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "test 18-10-2026: en lectura devuelve el valor de la fila actual, no el máximo de la columna; uso por confirmar."
  },
  {
   "id": "archivo:IDmTable.FlushChanges",
   "canal": "archivo",
   "nombre": "IDmTable.FlushChanges",
   "desc": "method FlushChanges",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.FlushChanges() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva de 7 filas escrita con DmTable y releída con el lector: campos, implícito, descripción y valores."
  },
  {
   "id": "archivo:IDmTable.IsLinked",
@@ -16456,12 +16532,14 @@
   "canal": "archivo",
   "nombre": "IDmTable.Sort",
   "desc": "method Sort",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTable.Sort(lIndex, bAscending) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): Sort(Y, descendente) deja Y = [49.0, 36.0, 25.0, 16.0, 9.0, 4.0, 1.0]."
  },
  {
   "id": "archivo:IDmTable.WriteDMRecord",
@@ -16492,12 +16570,14 @@
   "canal": "archivo",
   "nombre": "IDmTableADO.Schema",
   "desc": "property Schema",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.Schema() -> IDmSchema*",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.Schema[put]",
@@ -16540,12 +16620,14 @@
   "canal": "archivo",
   "nombre": "IDmTableADO.EOF",
   "desc": "property EOF",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.EOF() -> bool",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.BOF",
@@ -16564,36 +16646,42 @@
   "canal": "archivo",
   "nombre": "IDmTableADO.GetRowCount",
   "desc": "method GetRowCount",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.GetRowCount() -> long",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.GetCurrentRow",
   "canal": "archivo",
   "nombre": "IDmTableADO.GetCurrentRow",
   "desc": "method GetCurrentRow",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.GetCurrentRow() -> long",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.AddRow",
   "canal": "archivo",
   "nombre": "IDmTableADO.AddRow",
   "desc": "method AddRow",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.AddRow() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva escrita con DmTableADO y releída con el lector: [[7.5, 8.5], [9.5, 1.5], [11.0, 2.0]]."
  },
  {
   "id": "archivo:IDmTableADO.DeleteRow",
@@ -16605,163 +16693,189 @@
   "origen": "DmFile.dll",
   "tools": [],
   "pruebas": [],
-  "nota": ""
+  "nota": "Sin probar: DmTable.DeleteRow falla con 'Clase no registrada' en este equipo."
  },
  {
   "id": "archivo:IDmTableADO.GetColumn",
   "canal": "archivo",
   "nombre": "IDmTableADO.GetColumn",
   "desc": "method GetColumn",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.GetColumn(index) -> VARIANT",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.SetColumn",
   "canal": "archivo",
   "nombre": "IDmTableADO.SetColumn",
   "desc": "method SetColumn",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.SetColumn(index, val) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva escrita con DmTableADO y releída con el lector: [[7.5, 8.5], [9.5, 1.5], [11.0, 2.0]]."
  },
  {
   "id": "archivo:IDmTableADO.MoveTo",
   "canal": "archivo",
   "nombre": "IDmTableADO.MoveTo",
   "desc": "method MoveTo",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.MoveTo(record) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.MoveFirst",
   "canal": "archivo",
   "nombre": "IDmTableADO.MoveFirst",
   "desc": "method MoveFirst",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.MoveFirst() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.MoveNext",
   "canal": "archivo",
   "nombre": "IDmTableADO.MoveNext",
   "desc": "method MoveNext",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.MoveNext() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.MoveLast",
   "canal": "archivo",
   "nombre": "IDmTableADO.MoveLast",
   "desc": "method MoveLast",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.MoveLast() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.MovePrevious",
   "canal": "archivo",
   "nombre": "IDmTableADO.MovePrevious",
   "desc": "method MovePrevious",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.MovePrevious() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.Open",
   "canal": "archivo",
   "nombre": "IDmTableADO.Open",
   "desc": "method Open",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.Open(filename, ReadOnly) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.Close",
   "canal": "archivo",
   "nombre": "IDmTableADO.Close",
   "desc": "method Close",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.Close() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IDmTableADO.Create",
   "canal": "archivo",
   "nombre": "IDmTableADO.Create",
   "desc": "method Create",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.Create(filename, tableDefinition) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva escrita con DmTableADO y releída con el lector: [[7.5, 8.5], [9.5, 1.5], [11.0, 2.0]]."
  },
  {
   "id": "archivo:IDmTableADO.Update",
   "canal": "archivo",
   "nombre": "IDmTableADO.Update",
   "desc": "method Update",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.Update() -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva escrita con DmTableADO y releída con el lector: [[7.5, 8.5], [9.5, 1.5], [11.0, 2.0]]."
  },
  {
   "id": "archivo:IDmTableADO.SetNamedColumn",
   "canal": "archivo",
   "nombre": "IDmTableADO.SetNamedColumn",
   "desc": "method SetNamedColumn",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.SetNamedColumn(bsName, val) -> void",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): tabla nueva escrita con DmTableADO y releída con el lector: [[7.5, 8.5], [9.5, 1.5], [11.0, 2.0]]."
  },
  {
   "id": "archivo:IDmTableADO.GetNamedColumn",
   "canal": "archivo",
   "nombre": "IDmTableADO.GetNamedColumn",
   "desc": "method GetNamedColumn",
-  "estado": "definido",
+  "estado": "validado",
   "via": "COM IDmTableADO.GetNamedColumn(bsName) -> VARIANT",
   "origen": "DmFile.dll",
   "tools": [],
-  "pruebas": [],
-  "nota": ""
+  "pruebas": [
+   "test_dmfile.py"
+  ],
+  "nota": "Validado por test_dmfile.py (2026-10-18 14:15): DmTableADO lee las mismas 19499 filas y navega igual (diferencias 0)."
  },
  {
   "id": "archivo:IEwCommonDataTable.GetColumnAsBool",

@@ -17,6 +17,15 @@ Un hecho por línea, con su fuente. Sin fuente no entra.
 - ProgID `Datamine.StudioRM.Application` y 30 clases `Datamine.StudioRM.*` (Project, Commands, Selection, System…) registradas. — `HKCR`.
 - La typelib de `StudioRM.exe` (recurso TYPELIB 1, 65 tipos) es **SYS_WIN32**: desde Python x64 se leen los nombres de tipo pero `GetTypeInfo` falla con `TYPE_E_CANTLOADLIBRARY`; los métodos de `DmApplication` etc. quedan por leer. — `scripts\f1_com_api.py`, copia en `_decomp\StudioRM_typelib.tlb`.
 
+## Tablas .dm (DmFile)
+- `DmFile.DmTable`, `DmSchema` y `DmTableADO` tienen servidor COM de 64 bits (`Common Files\Datamine\Components\DmFile.dll` 1.19.3882, la misma versión que la de `StudioRM\Bin`): se usan desde Python x64 sin abrir Studio RM. Campos y filas empiezan en 1. — `test_dmfile.py`.
+- Formato `.dm` de precisión extendida: páginas de 512 palabras de 8 bytes; cabecera con descripción (palabras 4-19), número de entradas de campo (25), última página (26) y último registro (27); 7 palabras por entrada de campo; un campo de texto ocupa una entrada por palabra y guarda 4 caracteres por palabra; 508 palabras útiles por página de datos. DmFile coincide con este lector en 19 499 filas y 189 853 celdas de 7 tablas de tutorial. — `tests/_dm_formato.py`, `test_dmfile.py`.
+- `DmTable.DeleteRow` falla con "Clase no registrada"; `GetColumnMin`/`GetColumnMax` en lectura devuelven el valor de la fila actual. Al crear una tabla con `DmTableADO`, las columnas de texto no quedan accesibles (`SetNamedColumn` y `SetColumn` fallan); con `DmTable` sí. Un esquema nuevo es de precisión simple salvo `DoublePrecision = True`. — `test_dmfile.py`, 18-10-2026.
+
+## Sin interfaz, no sirven
+- `DatamineStudioRM.ScriptHelper` (scriptlet x64) abre un diálogo propio al crearse fuera de Studio RM y el proceso queda esperando. — prueba del 18-10-2026.
+- `Datamine.DSDIE3.Convert()` con importación y exportación sin interfaz lanza `LicenseServicesNT.exe -Embedding` y se queda esperando la licencia (cortado a los 60 s). — prueba del 18-10-2026.
+
 ## Ayuda
 - 42 CHM decompilados, 5 378 temas: `StudioRM.chm` trae `Process_Help_XML` (284), `Command_Help` (527 comandos 3D), `Macro_Command_Help` (41), `MSO` (31), `Decline_Optimizer` (7), `Uniform_Conditioning` (13). — `scripts\f3_ayuda.py`.
 - `hh.exe -decompile` falla sin aviso si la ruta del CHM tiene espacios. — prueba del 18-10-2026.

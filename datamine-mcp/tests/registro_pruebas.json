@@ -1,18 +1,82 @@
 [
- {"fecha": "2026-10-18", "tipo": "inventario", "prueba": "f0_binarios.py", "resultado": "OK",
-  "numeros": "344 binarios (210 propios, 32 .NET, 72 con typelib); 232 335 exports", "fuente": "_inventario/binarios.csv"},
- {"fecha": "2026-10-18", "tipo": "inventario", "prueba": "f1_com_api.py", "resultado": "PARCIAL",
-  "numeros": "8 typelibs leídas; StudioRM.exe: 65 tipos sin métodos (TYPE_E_CANTLOADLIBRARY, typelib SYS_WIN32)", "fuente": "_inventario/com_api.json"},
- {"fecha": "2026-10-18", "tipo": "inventario", "prueba": "f2_comandos.py", "resultado": "OK",
-  "numeros": "323 procesos; 996 archivos, 1 282 campos, 2 207 parámetros", "fuente": "_inventario/comandos.json"},
- {"fecha": "2026-10-18", "tipo": "inventario", "prueba": "f3_ayuda.py", "resultado": "OK",
-  "numeros": "42 CHM, 5 378 temas. Primera corrida: 0 temas (hh.exe falla con rutas con espacios); arreglado copiando el CHM", "fuente": "_inventario/ayuda_temas.csv"},
- {"fecha": "2026-10-18", "tipo": "inventario", "prueba": "f4_tabla_comandos.py", "resultado": "OK",
-  "numeros": "1 001 comandos (Design 661, Process 315, Scripting 25); 366 nuevas filas en el mapa", "fuente": "_inventario/tabla_comandos.json"},
- {"fecha": "2026-10-18", "tipo": "cli", "prueba": "claude -p → datamine-consulta (Haiku): archivos y parámetros de HOLES3D", "resultado": "OK",
-  "numeros": "28 s, 2 turnos, US$ 0,126; respuesta con fuente (comandos.json y holes3d.htm)", "fuente": "sesión 18-10-2026"},
- {"fecha": "2026-10-18", "tipo": "revision", "prueba": "Revisión a mano de 3 filas del ciclo 1 contra la ayuda", "resultado": "OBS",
-  "numeros": "drive-evaluation-switch: la ayuda usa oDmsApplication.ExecuteCommand, el desglose escribió ParseCommand. Tarea 1 de ESTADO.md", "fuente": "Command_Help/drive-evaluation-switch.htm"},
- {"fecha": "2026-10-18", "tipo": "mapa", "prueba": "generar_mapa.py tras unir el ciclo 1", "resultado": "OK",
-  "numeros": "regenera sin perder desc, origen ni estados", "fuente": "tools/generar_mapa.py"}
+ {
+  "fecha": "2026-10-18",
+  "tipo": "inventario",
+  "prueba": "f0_binarios.py",
+  "resultado": "OK",
+  "numeros": "344 binarios (210 propios, 32 .NET, 72 con typelib); 232 335 exports",
+  "fuente": "_inventario/binarios.csv"
+ },
+ {
+  "fecha": "2026-10-18",
+  "tipo": "inventario",
+  "prueba": "f1_com_api.py",
+  "resultado": "PARCIAL",
+  "numeros": "8 typelibs leídas; StudioRM.exe: 65 tipos sin métodos (TYPE_E_CANTLOADLIBRARY, typelib SYS_WIN32)",
+  "fuente": "_inventario/com_api.json"
+ },
+ {
+  "fecha": "2026-10-18",
+  "tipo": "inventario",
+  "prueba": "f2_comandos.py",
+  "resultado": "OK",
+  "numeros": "323 procesos; 996 archivos, 1 282 campos, 2 207 parámetros",
+  "fuente": "_inventario/comandos.json"
+ },
+ {
+  "fecha": "2026-10-18",
+  "tipo": "inventario",
+  "prueba": "f3_ayuda.py",
+  "resultado": "OK",
+  "numeros": "42 CHM, 5 378 temas. Primera corrida: 0 temas (hh.exe falla con rutas con espacios); arreglado copiando el CHM",
+  "fuente": "_inventario/ayuda_temas.csv"
+ },
+ {
+  "fecha": "2026-10-18",
+  "tipo": "inventario",
+  "prueba": "f4_tabla_comandos.py",
+  "resultado": "OK",
+  "numeros": "1 001 comandos (Design 661, Process 315, Scripting 25); 366 nuevas filas en el mapa",
+  "fuente": "_inventario/tabla_comandos.json"
+ },
+ {
+  "fecha": "2026-10-18",
+  "tipo": "cli",
+  "prueba": "claude -p → datamine-consulta (Haiku): archivos y parámetros de HOLES3D",
+  "resultado": "OK",
+  "numeros": "28 s, 2 turnos, US$ 0,126; respuesta con fuente (comandos.json y holes3d.htm)",
+  "fuente": "sesión 18-10-2026"
+ },
+ {
+  "fecha": "2026-10-18",
+  "tipo": "revision",
+  "prueba": "Revisión a mano de 3 filas del ciclo 1 contra la ayuda",
+  "resultado": "OBS",
+  "numeros": "drive-evaluation-switch: la ayuda usa oDmsApplication.ExecuteCommand, el desglose escribió ParseCommand. Tarea 1 de ESTADO.md",
+  "fuente": "Command_Help/drive-evaluation-switch.htm"
+ },
+ {
+  "fecha": "2026-10-18",
+  "tipo": "mapa",
+  "prueba": "generar_mapa.py tras unir el ciclo 1",
+  "resultado": "OK",
+  "numeros": "regenera sin perder desc, origen ni estados",
+  "fuente": "tools/generar_mapa.py"
+ },
+ {
+  "fecha": "2026-10-18",
+  "tipo": "revision",
+  "prueba": "DatamineStudioRM.ScriptHelper fuera de Studio RM",
+  "resultado": "OBS",
+  "numeros": "Al crear el objeto se abre un diálogo propio y el proceso queda esperando; se cerró sin tocar el diálogo. No sirve sin interfaz",
+  "fuente": "KB_Datamine/HECHOS.md"
+ },
+ {
+  "fecha": "2026-10-18",
+  "tipo": "revision",
+  "prueba": "Datamine.DSDIE3.Convert sin interfaz (CSV a .dm)",
+  "resultado": "OBS",
+  "numeros": "Lanza LicenseServicesNT.exe -Embedding y espera la licencia; cortado a los 60 s, sin archivo de salida",
+  "fuente": "KB_Datamine/HECHOS.md"
+ }
 ]

@@ -9,7 +9,7 @@ Bloques A–E: geología y recursos (para cuando haya datos reales). F–G: el c
 
 | Tarea | Qué | Vía Datamine | Canal | Tools | Estado |
 |---|---|---|---|---|---|
-| A01 | Leer y escribir tablas `.dm` sin Studio RM | `DmFile.DmTable`, `DmSchema` | archivo | | falta |
+| A01 | Leer y escribir tablas `.dm` sin Studio RM | `DmFile.DmTable`, `DmSchema` | archivo | `test_dmfile.py` (vía validada, sin tool aún) | definido |
 | A02 | Abrir o crear un proyecto `.rmproj` | `DmApplication` / `DmProject` | com | | falta |
 | A03 | Importar CSV o texto a `.dm` | `INPFIL`, driver TEXT | proceso / driver | | falta |
 | A04 | Listar campos, rangos y registros | `DDLIST`, `LIST`, `STATS` | proceso | | falta |

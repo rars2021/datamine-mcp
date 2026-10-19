@@ -60,8 +60,8 @@ def main():
                 if nuevo not in ORDEN or ORDEN[nuevo] < ORDEN[f["estado"]]:
                     print(f"no se baja un estado ({f['estado']} -> {nuevo})")
                     return 1
-                if nuevo == "registrado" and not (d.get("pruebas") or f["pruebas"]):
-                    print("registrado exige pruebas=")
+                if nuevo in ("registrado", "validado") and not (d.get("pruebas") or f["pruebas"]):
+                    print("%s exige pruebas=" % nuevo)
                     return 1
                 f["estado"] = nuevo
             for k, v in d.items():
